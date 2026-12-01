@@ -21,6 +21,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "config.observability.RequestDiagnosticsMiddleware",
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -91,7 +92,10 @@ LANGUAGE_COOKIE_SAMESITE = "Lax"
 USE_TZ = True
 
 STATIC_URL = "/static/"
-STATIC_ROOT = BASE_DIR / ".local" / "static"
+STATIC_ROOT = Path(os.environ.get("CHAGS_STATIC_ROOT", BASE_DIR / ".local" / "static"))
+# Gunicorn serves the collected release, including in the local Compose environment.
+WHITENOISE_USE_FINDERS = False
+WHITENOISE_AUTOREFRESH = False
 # No public media URL is registered. Downloads will require authorization.
 MEDIA_ROOT = BASE_DIR / ".local" / "private-media"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
