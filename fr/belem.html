@@ -5,104 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CHAGS 14 | À propos de Belém</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css"></head>
+    <link rel="stylesheet" href="../style.css?v=22"></head>
     
     <!-- CSS Exclusivo da Página Sobre Belém -->
-    <style>
-        /* Centralização Geral */
-        .header-centralizado {
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .header-centralizado .page-desc {
-            margin: 0 auto;
-        }
-        .texto-centralizado {
-            text-align: center;
-            margin: 0 auto;
-        }
-        
-        /* Espaçamentos de Seção */
-        .secao-padding-padrao {
-            padding: 40px 0;
-        }
-        .secao-padding-grande {
-            padding-bottom: 100px;
-        }
-
-        /* Introdução e Turismo */
-        .belem-intro {
-            max-width: 900px;
-            margin-bottom: 50px;
-            font-size: 1.15rem;
-            line-height: 1.8;
-            color: var(--text-body);
-        }
-        .turismo-header {
-            margin-bottom: 40px;
-        }
-        .turismo-header p {
-            color: var(--text-body);
-            margin-top: 10px;
-        }
-        .dados-galeria {
-            display: none;
-        }
-
-        /* Gastronomia */
-        .badge-gastronomia {
-            color: var(--accent);
-        }
-        .gastronomia-titulo {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-            color: var(--text-title);
-        }
-        .gastronomia-desc {
-            max-width: 700px;
-            color: #CBD5E0;
-            font-size: 1.05rem;
-        }
-
-        /* Sustentabilidade */
-        .sust-header-area {
-            margin-bottom: 40px;
-        }
-        .badge-sust {
-            color: #2F855A;
-        }
-        .sust-titulo {
-            font-size: 2.3rem;
-            margin-bottom: 15px;
-        }
-        .sust-desc {
-            max-width: 800px;
-            font-size: 1.05rem;
-            color: var(--text-body);
-        }
-        .sust-icon {
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-        }
-
-        /* Footer */
-        .footer-col-unica {
-            grid-template-columns: 1fr;
-        }
-
-        /* Ajuste exclusivo para a navbar respirar melhor */
-        @media (min-width: 1025px) {
-            .nav-links a {
-                font-size: 0.78rem !important; 
-            }
-            .nav-links {
-                gap: 1rem !important;
-            }
-        }
-
-    </style>
 </head>
 <body>
     <header>
@@ -119,13 +24,13 @@
                 <!-- Estes links ficam normais, pois navegam dentro da pasta -->
                 <li><a href="index.html">Accueil</a></li>
                 <li><a href="chamadas.html">Appels</a></li>
-                <li><a href="artigos-aceitos.html">Contributions</a></li>
-                <li><a href="programacao.html">Programme</a></li>
-                <li><a href="atracoes.html">Intervenants</a></li>
+                <li><a href="javascript:void(0)" class="btn-aviso-modal" >Contributions</a></li>
+                <li><a href="javascript:void(0)" class="btn-aviso-schedule">Programme</a></li>
                 <li><a href="inscricoes.html">Inscriptions</a></li>
                 <li><a href="evento.html">L'Événement</a></li>
                 <li><a href="belem.html" class="active">À propos de Belém</a></li>
                 <li><a href="hospedagem.html">Hébergement</a></li>
+                <li><a href="comissao.html">Comité d'organisation</a></li>
                 <li><a href="contato.html">Contact</a></li>
             </ul>
             
@@ -149,6 +54,8 @@
     </header>
 
     <main>
+
+
         <div class="page-header">
             <div class="container header-centralizado">
                 <span class="badge-text">SIÈGE DE CHAGS 14</span>
@@ -157,7 +64,7 @@
             </div>
         </div>
 
-        <section class="container secao-padding-padrao card hidden">
+        <section class="container secao-padding-padrao hidden">
             <p class="belem-intro texto-centralizado">
                 Fondée en 1616, Belém est la capitale de l'État du Pará et la principale porte d'entrée de l'Amazonie brésilienne. Bordée par la baie de Guajará, la ville offre aux participants de <strong>CHAGS 14</strong> une expérience unique, alliant la rigueur des débats scientifiques à l'immersion dans un territoire au profond héritage indigène, à l'architecture européenne du cycle du caoutchouc et à une culture vibrante.
             </p>
@@ -169,7 +76,7 @@
 
             <div class="turismo-grid">
                 <!-- Card 1: Ver-o-Peso -->
-                <div class="card-turismo">
+                <div class="turismo-item">
                     <div class="turismo-img-cover" data-gallery-target="gallery-veropeso">
                         <img src="../images/img-sobrebelem/Ver-oPeso-Belem.jpg" alt="Marché Ver-o-Peso">
                         <div class="turismo-gallery-badge"> 3 photos</div>
@@ -187,7 +94,7 @@
                 </div>
 
                 <!-- Card 2: Estação das Docas -->
-                <div class="card-turismo">
+                <div class="turismo-item">
                     <div class="turismo-img-cover" data-gallery-target="gallery-docas">
                         <img src="../images/img-sobrebelem/doca/por-do-sol2.jpg" alt="Estação das Docas">
                         <div class="turismo-gallery-badge"> 2 photos</div>
@@ -204,7 +111,7 @@
                 </div>
 
                 <!-- Card 3: Theatro da Paz -->
-                <div class="card-turismo">
+                <div class="turismo-item">
                     <div class="turismo-img-cover" data-gallery-target="gallery-teatro">
                         <img src="../images/img-sobrebelem/theatro/images.jpeg" alt="Theatro da Paz">
                         <div class="turismo-gallery-badge">2 photos</div>
@@ -221,7 +128,7 @@
                 </div>
 
                 <!-- Card 4: Mangal das Garças -->
-                <div class="card-turismo">
+                <div class="turismo-item">
                     <div class="turismo-img-cover" data-gallery-target="gallery-mangal">
                         <img src="../images/img-sobrebelem/mangal-garcas/mangal-garcas.jpg" alt="Mangal das Garças">
                         <div class="turismo-gallery-badge"> 1 photo</div>
@@ -239,7 +146,7 @@
         </section>
 
         <!-- Seção de Gastronomia -->
-        <section class="gastronomia-section card hidden">
+        <section class="gastronomia-section hidden">
             <div class="container header-centralizado">
                 <span class="badge-text badge-gastronomia">SAVEURS DE L'AMAZONIE</span>
                 <h2 class="gastronomia-titulo">Cuisine du Pará</h2>
@@ -248,28 +155,60 @@
                 </p>
 
                 <div class="gastronomia-grid">
-                    <div class="gastro-item">
-                        <h4>Açaí Traditionnel</h4>
-                        <p>Contrairement au reste du monde, à Belém, l'açaí est consommé pur, sans sucre, servant d'accompagnement principal au poisson frit, aux crevettes ou à la viande séchée (charque), toujours avec de la farine de manioc.</p>
+                                        <div class="gastro-item">
+                        <figure class="gastro-figure">
+                            <div class="gastro-img-wrap">
+                                <img src="../images/gastronomia/acai.jpg" alt="Açaí traditionnel de Belém servi en bol avec farine de tapioca, accompagné de poisson frit et de farine de manioc" class="gastro-img" loading="lazy" width="800" height="600">
+                            </div>
+                            <figcaption class="gastro-credit">Photo : Elilopes / Wikimedia Commons (CC BY-SA 4.0)</figcaption>
+                        </figure>
+                        <div class="gastro-body">
+                            <h4>Açaí Traditionnel</h4>
+                            <p>Contrairement au reste du monde, à Belém, l'açaí est consommé pur, sans sucre, servant d'accompagnement principal au poisson frit, aux crevettes ou à la viande séchée (charque), toujours avec de la farine de manioc.</p>
+                        </div>
                     </div>
-                    <div class="gastro-item">
-                        <h4>Tacacá</h4>
-                        <p>Bouillon indigène servi chaud dans une calebasse (cuia), à base de tucupi (jus jaune du manioc amer), de fécule de tapioca (goma), de feuilles de jambu (qui provoquent un engourdissement de la bouche) et de crevettes séchées.</p>
+                                        <div class="gastro-item">
+                        <figure class="gastro-figure">
+                            <div class="gastro-img-wrap">
+                                <img src="../images/gastronomia/tacaca.jpg" alt="Tacacá servi chaud dans une calebasse traditionnelle (cuia) avec tucupi, fécule de tapioca, feuilles de jambu et crevettes séchées à Belém" class="gastro-img" loading="lazy" width="800" height="600">
+                            </div>
+                            <figcaption class="gastro-credit">Photo : Bruna Brandão - MTUR / Wikimedia Commons (Domaine public)</figcaption>
+                        </figure>
+                        <div class="gastro-body">
+                            <h4>Tacacá</h4>
+                            <p>Bouillon indigène servi chaud dans une calebasse (cuia), à base de tucupi (jus jaune du manioc amer), de fécule de tapioca (goma), de feuilles de jambu (qui provoquent un engourdissement de la bouche) et de crevettes séchées.</p>
+                        </div>
                     </div>
-                    <div class="gastro-item">
-                        <h4>Maniçoba</h4>
-                        <p>Connue sous le nom de "feijoada amazonienne", sa préparation prend jusqu'à sept jours, en cuisant les feuilles broyées du manioc amer avec diverses viandes fumées et salées.</p>
+                                        <div class="gastro-item">
+                        <figure class="gastro-figure">
+                            <div class="gastro-img-wrap">
+                                <img src="../images/gastronomia/manicoba.jpg" alt="Maniçoba du Pará préparée avec des feuilles de manioc amer cuites et des viandes fumées, servie avec du riz blanc à Belém" class="gastro-img" loading="lazy" width="800" height="600">
+                            </div>
+                            <figcaption class="gastro-credit">Photo : Bruna Brandão - MTUR / Wikimedia Commons (Domaine public)</figcaption>
+                        </figure>
+                        <div class="gastro-body">
+                            <h4>Maniçoba</h4>
+                            <p>Connue sous le nom de "feijoada amazonienne", sa préparation prend jusqu'à sept jours, en cuisant les feuilles broyées du manioc amer avec diverses viandes fumées et salées.</p>
+                        </div>
                     </div>
-                    <div class="gastro-item">
-                        <h4>Filhote et Tambaqui</h4>
-                        <p>Poissons nobles des rivières amazoniennes, généralement servis rôtis sur la braise, en ragoûts (caldeiradas) ou accompagnés de sauces régionales et de riz au jambu.</p>
+                                        <div class="gastro-item">
+                        <figure class="gastro-figure">
+                            <div class="gastro-img-wrap">
+                                <img src="../images/gastronomia/tambaqui.jpg" alt="Tambaqui amazonien rôti sur la braise sur des feuilles de bananier" class="gastro-img" loading="lazy" width="800" height="600">
+                            </div>
+                            <figcaption class="gastro-credit">Tambaqui rôti sur la braise — Photo : Henrique Fotógrafo - MTUR / Wikimedia Commons (Domaine public)</figcaption>
+                        </figure>
+                        <div class="gastro-body">
+                            <h4>Filhote et Tambaqui</h4>
+                            <p>Poissons nobles des rivières amazoniennes, généralement servis rôtis sur la braise, en ragoûts (caldeiradas) ou accompagnés de sauces régionales et de riz au jambu.</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Seção Sustentabilidade e Meio Ambiente -->
-        <section class="container secao-padding-grande card hidden">
+        <section class="container secao-padding-grande hidden">
             <div class="sustentabilidade-box">
                 <div class="sust-header-area header-centralizado">
                     <span class="badge-text badge-sust">ÉCOSYSTÈME ET CLIMAT</span>
@@ -280,19 +219,19 @@
                 </div>
 
                 <div class="sustentabilidade-grid">
-                    <div class="sust-card">
+                    <div class="sust-item">
                         <div class="sust-icon">🌳</div>
                         <h4>La Forêt et l'Estuaire</h4>
                         <p>Belém est entourée d'eaux et d'îles qui composent l'écosystème de plaine inondable estuarienne. La relation entre la ville et la forêt amazonienne est un laboratoire vivant de gestion durable et d'adaptation humaine.</p>
                     </div>
 
-                    <div class="sust-card">
+                    <div class="sust-item">
                         <div class="sust-icon">🌱</div>
                         <h4>Bioéconomie et Savoirs</h4>
                         <p>L'État du Pará mène des initiatives de transition vers une économie basée sur la forêt sur pied, en valorisant l'extraction durable de l'açaí, du cacao natif, des huiles et des essences gérées depuis des générations.</p>
                     </div>
 
-                    <div class="sust-card">
+                    <div class="sust-item">
                         <div class="sust-icon">🤝</div>
                         <h4>Protagonisme Traditionnel</h4>
                         <p>Les peuples autochtones, les populations riveraines, les quilombolas et les extractivistes sont les gardiens historiques de la socio-biodiversité. Le congrès sert de pont pour intégrer ces savoirs ancestraux aux discussions scientifiques mondiales.</p>
@@ -327,12 +266,13 @@
                 <ul class="footer-links-grid">
                     <li><a href="index.html">Accueil</a></li>
                     <li><a href="chamadas.html">Appels</a></li>
-                    <li><a href="artigos-aceitos.html">Contributions</a></li>
+                    <li><a href="artigos-aceitos.html">articles acceptés</a></li>
                     <li><a href="programacao.html">Programme</a></li>
                     <li><a href="atracoes.html">Intervenants</a></li>
                     <li><a href="inscricoes.html">Inscriptions</a></li>
                     <li><a href="evento.html">L'Événement</a></li>
                     <li><a href="belem.html" class="active">À propos de Belém</a></li>
+                    <li><a href="comissao.html">Comité d'organisation</a></li>
                     <li><a href="contato.html">Contact</a></li>
                 </ul>
             </div>
@@ -351,6 +291,24 @@
         ↑
     </button>
     
-    <script src="../script.js?v=12"></script>
+    <div class="modal-overlay" id="modal-aviso" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" id="modal-aviso-fechar" aria-label="Fermer">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">Sera annoncé une fois la décision prise sur ces propositions.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-aviso-schedule" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" aria-label="Fermer">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">Le programme de la conférence sera publié ici une fois que les décisions concernant les propositions et les articles auront été prises et que les participants se seront inscrits à la conférence.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../script.js?v=15"></script>
 </body>
 </html>

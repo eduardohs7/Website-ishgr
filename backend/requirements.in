@@ -4,3 +4,4 @@ gunicorn==23.0.0
 django-countries==9.1.0
 cryptography==50.0.2
 pyotp==2.9.0
+whitenoise==6.12.0

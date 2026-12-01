@@ -5,152 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CHAGS 14 | Attractions</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <style>
-        /* Centralização e Layout Geral */
-        .header-centralizado {
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .header-centralizado .page-desc {
-            margin: 0 auto;
-        }
-        .nota-rodape-atracoes {
-            font-size: 0.8rem;
-            color: var(--text-body);
-            text-align: center;
-            margin-top: 20px;
-        }
-
-        /* Estrutura dos Cards */
-        .info-col-padrao {
-            padding: 25px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-        .foto-placeholder-custom {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            background: #CBD5E0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        /* Badges e Textos dos Cards */
-        .badge-palestra-custom {
-            background: #FEEBC8;
-            color: #C05621;
-            display: inline-block;
-            width: fit-content;
-        }
-        .badge-painel-custom {
-            background: #EBF8FF;
-            color: #2B6CB0;
-            display: inline-block;
-            width: fit-content;
-        }
-        .nome-destaque {
-            font-size: 1.4rem;
-            margin: 10px 0 5px;
-        }
-        .inst-destaque {
-            font-size: 0.85rem;
-            color: var(--text-body);
-            margin-bottom: 15px;
-        }
-        
-        /* Tema e Bio */
-        .tema-box {
-            padding-top: 15px;
-            border-top: 1px solid var(--border-color);
-            margin-bottom: 20px;
-        }
-        .tema-titulo {
-            display: block;
-            margin-bottom: 8px;
-        }
-        .tema-desc {
-            font-size: 0.9rem;
-        }
-        .hidden-bio {
-            display: none;
-        }
-        
-        /* Footer do Card */
-        .rodape-card {
-            margin-top: auto;
-            text-align: right;
-        }
-        .btn-detalhes-card {
-            color: var(--text-dark);
-            border-color: var(--border-color);
-            cursor: pointer;
-        }
-
-        /* Estilos Internos do Modal */
-        .modal-foto-custom {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background: #E2E8F0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            margin: 0 auto 20px;
-        }
-        .modal-badge-custom {
-            color: var(--text-dark);
-            font-weight: 700;
-            font-size: 0.75rem;
-            letter-spacing: 1px;
-            margin-bottom: 10px;
-            display: block;
-            text-align: center;
-        }
-        .modal-inst-custom {
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-align: center;
-        }
-        .modal-right-custom {
-            background: #fff;
-            padding: 40px 50px;
-        }
-        .modal-nome-custom {
-            font-size: 2rem;
-            margin-bottom: 10px;
-        }
-        .modal-tema-custom {
-            font-size: 1.05rem;
-            color: var(--text-body);
-            margin-bottom: 25px;
-        }
-        .modal-bio-custom {
-            font-size: 0.95rem;
-            line-height: 1.6;
-            color: var(--text-body);
-        }
-
-        /* Rodapé do Site */
-        .footer-col-unica {
-            grid-template-columns: 1fr;
-        }
-        @media (min-width: 1025px) {
-            .nav-links a {
-                font-size: 0.78rem !important; 
-            }
-            .nav-links {
-                gap: 1rem !important;
-            }
-        }
-        
-    </style>
+    <link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
     <header>
@@ -162,16 +17,17 @@
                 <img src="images/logos/logo-nevada.jpg" alt="University of Nevada Logo" class="logo-placeholder">
             </div>
             
+            
             <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="chamadas.html">Calls for Papers</a></li>
-                <li><a href="artigos-aceitos.html">Accepted Papers</a></li>
-                <li><a href="programacao.html">Schedule</a></li>
-                <li><a href="atracoes.html" class="active">Attractions</a></li>
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="chamadas.html">Calls for Proposals</a></li>
+                <li><a href="javascript:void(0)" class="btn-aviso-modal" >Accepted Proposals</a></li>
+                <li><a href="javascript:void(0)" class="btn-aviso-schedule">Schedule</a></li>
                 <li><a href="inscricoes.html">Registration</a></li>
                 <li><a href="evento.html">The Event</a></li>
                 <li><a href="belem.html">About Belém</a></li>
                 <li><a href="hospedagem.html">Accommodation</a></li>
+                <li><a href="comissao.html">Organizing Committee</a></li>
                 <li><a href="contato.html">Contact</a></li>
             </ul>
             
@@ -194,6 +50,7 @@
         </nav>
     </header>
     <main>
+
         <div class="page-header">
             <div class="container header-centralizado">
                 <span class="badge-text">CONFIRMED GUESTS - CHAGS 14</span>
@@ -212,7 +69,7 @@
             </div>
         </section>
 
-        <section class="atracoes-grid-section container card hidden">
+        <section class="atracoes-grid-section container hidden">
             <div class="atracoes-lista">
                 <!-- Card 01 -->
                 <div class="atracao-card" data-category="palestra">
@@ -306,6 +163,7 @@
                     <li><a href="evento.html">The Event</a></li>
                     <li><a href="belem.html">About Belém</a></li>
                     <li><a href="hospedagem.html">Accommodation</a></li>
+                    <li><a href="comissao.html">Organizing Committee</a></li>
                     <li><a href="contato.html">Contact</a></li>
                 </ul>
             </div>
@@ -320,7 +178,25 @@
         <div class="sub-footer"><div class="container sub-footer-flex"><p>&copy; CHAGS 14 2027 - All rights reserved</p><p>July 12 to 16 - Belém, Pará - Brazil</p></div></div>
     </footer>
     <!-- Removido o ../ do Script -->
-    <script src="script.js"></script>
+    <div class="modal-overlay" id="modal-aviso" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" id="modal-aviso-fechar" aria-label="Close">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">To be announced once decision is made on these proposals.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-aviso-schedule" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" aria-label="Close">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">The conference program will be posted here once decisions are made on proposals and papers and participants have registered for the conference.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=15"></script>
     <button id="btn-voltar-topo" class="btn-voltar-topo" aria-label="Voltar ao topo"> 
         ↑
     </button>

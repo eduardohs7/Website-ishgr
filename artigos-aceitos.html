@@ -5,62 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CHAGS 14 | Accepted Papers</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="style.css?v=22">
 
     <!-- CSS Exclusivo da Página Trabalhos Aceitos -->
-    <style>
-        /* Centralização Geral */
-        .header-centralizado {
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .header-centralizado .page-desc {
-            margin: 0 auto;
-        }
-
-        /* Espaçamentos */
-        .secao-trabalhos {
-            padding-bottom: 80px;
-        }
-        .resultados-count-margin {
-            margin-bottom: 20px;
-        }
-
-        /* Estrutura Interna dos Cards de Trabalho */
-        .linha-info-baseline {
-            display: flex;
-            gap: 10px;
-            align-items: baseline;
-        }
-        .linha-info-center {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-        .trabalho-titulo-texto {
-            font-size: 1.1rem;
-            margin: 0;
-        }
-        .trabalho-autores-texto {
-            margin: 0;
-            font-size: 0.95rem;
-        }
-
-        /* Rodapé */
-        .footer-col-unica {
-            grid-template-columns: 1fr;
-        }
-        @media (min-width: 1025px) {
-            .nav-links a {
-                font-size: 0.78rem !important; 
-            }
-            .nav-links {
-                gap: 1rem !important;
-            }
-        }
-    </style>
 </head>
 <body>
     <header>
@@ -71,17 +18,16 @@
                     <img src="images/logos/logo-nevada.jpg" alt="Logo University of Nevada" class="logo-placeholder">
             </div>
             
-           <ul class="nav-links">
-                <!-- Link corrigido para index.html -->
-                <li><a href="index.html">Home</a></li>
-                <li><a href="chamadas.html">Calls for Papers</a></li>
-                <li><a href="artigos-aceitos.html">Accepted Papers</a></li>
-                <li><a href="programacao.html">Schedule</a></li>
-                <li><a href="atracoes.html">Attractions</a></li>
+            <ul class="nav-links">
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="chamadas.html">Calls for Proposals</a></li>
+                <li><a href="javascript:void(0)" class="btn-aviso-modal" >Accepted Proposals</a></li>
+                <li><a href="javascript:void(0)" class="btn-aviso-schedule">Schedule</a></li>
                 <li><a href="inscricoes.html">Registration</a></li>
                 <li><a href="evento.html">The Event</a></li>
                 <li><a href="belem.html">About Belém</a></li>
                 <li><a href="hospedagem.html">Accommodation</a></li>
+                <li><a href="comissao.html">Organizing Committee</a></li>
                 <li><a href="contato.html">Contact</a></li>
             </ul>
             
@@ -107,6 +53,7 @@
     </header>
 
     <main>
+
         <div class="page-header">
             <div class="container">
                 <span class="badge-text">RESULTS</span>
@@ -115,7 +62,7 @@
             </div>
         </div>
 
-        <section class="container secao-trabalhos card hidden">
+        <section class="container secao-trabalhos hidden">
             <div class="filtros-box">
                 <div class="filtro-item">
                     <label>SEARCH PAPERS</label>
@@ -132,24 +79,24 @@
                 </div>
             </div>
             
-            <p class="resultados-count" style="margin-bottom: 20px;"><strong>03</strong> papers found</p>
+            <p class="resultados-count resultados-count-margin"><strong>03</strong> papers found</p>
 
             <div class="trabalhos-lista">
                 <div class="trabalho-card">
                     <div class="trabalho-numero">01</div>
                     <div class="trabalho-conteudo">
-                        <div style="display: flex; gap: 10px; align-items: baseline;"><span class="trabalho-label">PROPOSAL:</span><h3 style="font-size: 1.1rem; margin:0;" class="trabalho-titulo">Territorial Management and Sustainability in the Calha Norte Communities</h3></div>
-                        <div style="display: flex; gap: 10px; align-items: baseline;"><span class="trabalho-label">AUTHORS:</span><p style="margin:0; font-size: 0.95rem;" class="trabalho-autores">Maria de Fátima Souza (UFPA, Brazil), Carlos Eduardo Almeida (MPEG, Brazil)</p></div>
-                        <div style="display: flex; gap: 10px; align-items: center;"><span class="trabalho-label">TOPIC:</span><span class="topico-badge">Natural Resource Management</span></div>
+                        <div class="linha-info-baseline"><span class="trabalho-label">PROPOSAL:</span><h3 class="trabalho-titulo trabalho-titulo-texto">Territorial Management and Sustainability in the Calha Norte Communities</h3></div>
+                        <div class="linha-info-baseline"><span class="trabalho-label">AUTHORS:</span><p class="trabalho-autores trabalho-autores-texto">Maria de Fátima Souza (UFPA, Brazil), Carlos Eduardo Almeida (MPEG, Brazil)</p></div>
+                        <div class="linha-info-center"><span class="trabalho-label">TOPIC:</span><span class="topico-badge">Natural Resource Management</span></div>
                     </div>
                 </div>
 
                 <div class="trabalho-card">
                     <div class="trabalho-numero">02</div>
                     <div class="trabalho-conteudo">
-                        <div style="display: flex; gap: 10px; align-items: baseline;"><span class="trabalho-label">PROPOSAL:</span><h3 style="font-size: 1.1rem; margin:0;" class="trabalho-titulo">The role of ancestral knowledge in the face of global climate change</h3></div>
-                        <div style="display: flex; gap: 10px; align-items: baseline;"><span class="trabalho-label">AUTHORS:</span><p style="margin:0; font-size: 0.95rem;" class="trabalho-autores">Richard Lee (University of Nevada, USA), Ana Clara Nunes (UFPA, Brazil)</p></div>
-                        <div style="display: flex; gap: 10px; align-items: center;"><span class="trabalho-label">TOPIC:</span><span class="topico-badge">Climate Change and Impacts</span></div>
+                        <div class="linha-info-baseline"><span class="trabalho-label">PROPOSAL:</span><h3 class="trabalho-titulo trabalho-titulo-texto">The role of ancestral knowledge in the face of global climate change</h3></div>
+                        <div class="linha-info-baseline"><span class="trabalho-label">AUTHORS:</span><p class="trabalho-autores trabalho-autores-texto">Richard Lee (University of Nevada, USA), Ana Clara Nunes (UFPA, Brazil)</p></div>
+                        <div class="linha-info-center"><span class="trabalho-label">TOPIC:</span><span class="topico-badge">Climate Change and Impacts</span></div>
                     </div>
                 </div>
             </div>
@@ -172,12 +119,13 @@
                     <li><a href="atracoes.html">Attractions</a></li>
                     <li><a href="inscricoes.html">Registration</a></li>
                     <li><a href="evento.html">The Event</a></li>
+                    <li><a href="comissao.html">Organizing Committee</a></li>
                     <li><a href="contato.html">Contact</a></li>
                 </ul>
             </div>
             <div class="footer-col-redes">
                 <h4 class="footer-title">INFORMATION</h4>
-                <ul class="footer-links-grid" style="grid-template-columns: 1fr;">
+                <ul class="footer-links-grid footer-col-unica">
                     <li><a href="sistema-login.html">Participant Area</a></li>
                     <li><a href="https://ishgr.org" target="_blank">ISHGR Website</a></li>
                 </ul>
@@ -185,7 +133,25 @@
         </div>
         <div class="sub-footer"><div class="container sub-footer-flex"><p>&copy; CHAGS 14 2027 - All rights reserved</p><p>July 12 to 16 - Belém, Pará - Brazil</p></div></div>
     </footer>
-    <script src="script.js?v=11"></script>
+    <div class="modal-overlay" id="modal-aviso" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" id="modal-aviso-fechar" aria-label="Close">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">To be announced once decision is made on these proposals.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-aviso-schedule" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" aria-label="Close">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">The conference program will be posted here once decisions are made on proposals and papers and participants have registered for the conference.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=15"></script>
     
     <button id="btn-voltar-topo" class="btn-voltar-topo" aria-label="Voltar ao topo"> 
         ↑

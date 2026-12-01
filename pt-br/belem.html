@@ -5,105 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CHAGS 14 | Sobre Belém</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css"></head>
+    <link rel="stylesheet" href="../style.css?v=22"></head>
     
     <!-- CSS Exclusivo da Página Sobre Belém -->
-    <style>
-        /* Centralização Geral */
-        .header-centralizado {
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .header-centralizado .page-desc {
-            margin: 0 auto;
-        }
-        .texto-centralizado {
-            text-align: center;
-            margin: 0 auto;
-        }
-        
-        /* Espaçamentos de Seção */
-        .secao-padding-padrao {
-            padding: 40px 0;
-        }
-        .secao-padding-grande {
-            padding-bottom: 100px;
-        }
-
-        /* Introdução e Turismo */
-        .belem-intro {
-            max-width: 900px;
-            margin-bottom: 50px;
-            font-size: 1.15rem;
-            line-height: 1.8;
-            color: var(--text-body);
-        }
-        .turismo-header {
-            margin-bottom: 40px;
-        }
-        .turismo-header p {
-            color: var(--text-body);
-            margin-top: 10px;
-        }
-        .dados-galeria {
-            display: none;
-        }
-
-        /* Gastronomia */
-        .badge-gastronomia {
-            color: var(--accent);
-        }
-        .gastronomia-titulo {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-            color: var(--text-title);
-        }
-        .gastronomia-desc {
-            max-width: 700px;
-            color: #CBD5E0;
-            font-size: 1.05rem;
-        }
-
-        /* Sustentabilidade */
-        .sust-header-area {
-            margin-bottom: 40px;
-        }
-        .badge-sust {
-            color: #2F855A;
-        }
-        .sust-titulo {
-            font-size: 2.3rem;
-            margin-bottom: 15px;
-        }
-        .sust-desc {
-            max-width: 800px;
-            font-size: 1.05rem;
-            color: var(--text-body);
-        }
-        .sust-icon {
-            font-size: 1.5rem;
-            margin-bottom: 15px;
-        }
-
-        /* Footer */
-        .footer-col-unica {
-            grid-template-columns: 1fr;
-        }
-
-
-        /* Ajuste exclusivo para a navbar em português respirar melhor */
-        @media (min-width: 1025px) {
-            .nav-links a {
-                font-size: 0.78rem !important; 
-            }
-            .nav-links {
-                gap: 1rem !important;
-            }
-        }
-
-    </style>
 </head>
 <body>
     <header>
@@ -120,13 +24,13 @@
                 <!-- Estes links ficam normais, pois navegam dentro da pasta pt-br -->
                 <li><a href="index.html">Home</a></li>
                 <li><a href="chamadas.html">Chamadas</a></li>
-                <li><a href="artigos-aceitos.html">Trabalhos</a></li>
-                <li><a href="programacao.html">Programação</a></li>
-                <li><a href="atracoes.html">Atrações</a></li>
+                <li><a href="javascript:void(0)" class="btn-aviso-modal" >Trabalhos</a></li>
+                <li><a href="javascript:void(0)" class="btn-aviso-schedule">Programação</a></li>
                 <li><a href="inscricoes.html">Inscrições</a></li>
                 <li><a href="evento.html">O Evento</a></li>
                 <li><a href="belem.html">Sobre Belém</a></li>
                 <li><a href="hospedagem.html">Hospedagem</a></li>
+                <li><a href="comissao.html">Comissão Organizadora</a></li>
                 <li><a href="contato.html">Contato</a></li>
             </ul>
             
@@ -149,6 +53,8 @@
     </header>
 
     <main>
+
+
         <div class="page-header">
             <div class="container header-centralizado">
                 <span class="badge-text">SEDE DO CHAGS 14</span>
@@ -157,7 +63,7 @@
             </div>
         </div>
 
-        <section class="container secao-padding-padrao card hidden">
+        <section class="container secao-padding-padrao hidden">
             <p class="belem-intro texto-centralizado">
                 Fundada em 1616, Belém é a capital do estado do Pará e o principal portão de entrada para a Amazônia brasileira. Banhada pela Baía do Guajará, a cidade oferece aos participantes do <strong>CHAGS 14</strong> uma experiência única, combinando o rigor dos debates científicos com a vivência em um território de profunda herança indígena, arquitetura europeia do ciclo da borracha e uma cultura vibrante.
             </p>
@@ -169,7 +75,7 @@
 
             <div class="turismo-grid">
                 <!-- Card 1: Ver-o-Peso -->
-                <div class="card-turismo">
+                <div class="turismo-item">
                     <div class="turismo-img-cover" data-gallery-target="gallery-veropeso">
                         <img src="../images/img-sobrebelem/Ver-oPeso-Belem.jpg" alt="Mercado Ver-o-Peso">
                         <div class="turismo-gallery-badge"> 3 fotos</div>
@@ -187,7 +93,7 @@
                 </div>
 
                 <!-- Card 2: Estação das Docas -->
-                <div class="card-turismo">
+                <div class="turismo-item">
                     <div class="turismo-img-cover" data-gallery-target="gallery-docas">
                         <img src="../images/img-sobrebelem/doca/por-do-sol2.jpg" alt="Estação das Docas">
                         <div class="turismo-gallery-badge"> 2 fotos</div>
@@ -204,7 +110,7 @@
                 </div>
 
                 <!-- Card 3: Theatro da Paz -->
-                <div class="card-turismo">
+                <div class="turismo-item">
                     <div class="turismo-img-cover" data-gallery-target="gallery-teatro">
                         <img src="../images/img-sobrebelem/theatro/images.jpeg" alt="Theatro da Paz">
                         <div class="turismo-gallery-badge">2 fotos</div>
@@ -221,7 +127,7 @@
                 </div>
 
                 <!-- Card 4: Mangal das Garças -->
-                <div class="card-turismo">
+                <div class="turismo-item">
                     <div class="turismo-img-cover" data-gallery-target="gallery-mangal">
                         <img src="../images/img-sobrebelem/mangal-garcas/mangal-garcas.jpg" alt="Mangal das Garças">
                         <div class="turismo-gallery-badge"> 1 foto</div>
@@ -239,7 +145,7 @@
         </section>
 
         <!-- Seção de Gastronomia -->
-        <section class="gastronomia-section card hidden">
+        <section class="gastronomia-section hidden">
             <div class="container header-centralizado">
                 <span class="badge-text badge-gastronomia">SABORES DA AMAZÔNIA</span>
                 <h2 class="gastronomia-titulo">Culinária Paraense</h2>
@@ -248,28 +154,60 @@
                 </p>
 
                 <div class="gastronomia-grid">
-                    <div class="gastro-item">
-                        <h4>Açaí Tradicional</h4>
-                        <p>Diferente do resto do mundo, em Belém o açaí é consumido puro, sem açúcar, servindo como acompanhamento principal para peixe frito, camarão ou charque, sempre com farinha de mandioca.</p>
+                                        <div class="gastro-item">
+                        <figure class="gastro-figure">
+                            <div class="gastro-img-wrap">
+                                <img src="../images/gastronomia/acai.jpg" alt="Açaí tradicional de Belém servido na tigela com farinha de tapioca, acompanhado de peixe frito e farinha d'água" class="gastro-img" loading="lazy" width="800" height="600">
+                            </div>
+                            <figcaption class="gastro-credit">Foto: Elilopes / Wikimedia Commons (CC BY-SA 4.0)</figcaption>
+                        </figure>
+                        <div class="gastro-body">
+                            <h4>Açaí Tradicional</h4>
+                            <p>Diferente do resto do mundo, em Belém o açaí é consumido puro, sem açúcar, servindo como acompanhamento principal para peixe frito, camarão ou charque, sempre com farinha de mandioca.</p>
+                        </div>
                     </div>
-                    <div class="gastro-item">
-                        <h4>Tacacá</h4>
-                        <p>Caldo indígena servido quente na cuia, feito com tucupi (sumo amarelo da mandioca-brava), goma de tapioca, folhas de jambu (que causam dormência na boca) e camarão seco.</p>
+                                        <div class="gastro-item">
+                        <figure class="gastro-figure">
+                            <div class="gastro-img-wrap">
+                                <img src="../images/gastronomia/tacaca.jpg" alt="Tacacá servido quente na cuia tradicional com tucupi, goma de tapioca, folhas de jambu e camarão seco em Belém" class="gastro-img" loading="lazy" width="800" height="600">
+                            </div>
+                            <figcaption class="gastro-credit">Foto: Bruna Brandão - MTUR / Wikimedia Commons (Domínio Público)</figcaption>
+                        </figure>
+                        <div class="gastro-body">
+                            <h4>Tacacá</h4>
+                            <p>Caldo indígena servido quente na cuia, feito com tucupi (sumo amarelo da mandioca-brava), goma de tapioca, folhas de jambu (que causam dormência na boca) e camarão seco.</p>
+                        </div>
                     </div>
-                    <div class="gastro-item">
-                        <h4>Maniçoba</h4>
-                        <p>Conhecida como a "feijoada amazônica", leva até sete dias para ser preparada, cozinhando as folhas moídas da mandioca-brava com diversas carnes defumadas e salgadas.</p>
+                                        <div class="gastro-item">
+                        <figure class="gastro-figure">
+                            <div class="gastro-img-wrap">
+                                <img src="../images/gastronomia/manicoba.jpg" alt="Maniçoba paraense preparada com folhas de maniva cozidas e carnes defumadas, servida com arroz branco em Belém" class="gastro-img" loading="lazy" width="800" height="600">
+                            </div>
+                            <figcaption class="gastro-credit">Foto: Bruna Brandão - MTUR / Wikimedia Commons (Domínio Público)</figcaption>
+                        </figure>
+                        <div class="gastro-body">
+                            <h4>Maniçoba</h4>
+                            <p>Conhecida como a "feijoada amazônica", leva até sete dias para ser preparada, cozinhando as folhas moídas da mandioca-brava com diversas carnes defumadas e salgadas.</p>
+                        </div>
                     </div>
-                    <div class="gastro-item">
-                        <h4>Filhote e Tambaqui</h4>
-                        <p>Peixes nobres dos rios amazônicos, geralmente servidos assados na brasa, em caldeiradas ou acompanhados de molhos regionais e arroz de jambu.</p>
+                                        <div class="gastro-item">
+                        <figure class="gastro-figure">
+                            <div class="gastro-img-wrap">
+                                <img src="../images/gastronomia/tambaqui.jpg" alt="Tambaqui amazônico assado na brasa sobre folhas de bananeira" class="gastro-img" loading="lazy" width="800" height="600">
+                            </div>
+                            <figcaption class="gastro-credit">Tambaqui assado na brasa — Foto: Henrique Fotógrafo - MTUR / Wikimedia Commons (Domínio Público)</figcaption>
+                        </figure>
+                        <div class="gastro-body">
+                            <h4>Filhote e Tambaqui</h4>
+                            <p>Peixes nobres dos rios amazônicos, geralmente servidos assados na brasa, em caldeiradas ou acompanhados de molhos regionais e arroz de jambu.</p>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Seção Sustentabilidade e Meio Ambiente -->
-        <section class="container secao-padding-grande card hidden">
+        <section class="container secao-padding-grande hidden">
             <div class="sustentabilidade-box">
                 <div class="sust-header-area header-centralizado">
                     <span class="badge-text badge-sust">ECOSSISTEMA E CLIMA</span>
@@ -280,19 +218,19 @@
                 </div>
 
                 <div class="sustentabilidade-grid">
-                    <div class="sust-card">
+                    <div class="sust-item">
                         <div class="sust-icon">🌳</div>
                         <h4>A Floresta e o Estuário</h4>
                         <p>Belém é cercada por águas e ilhas que compõem o ecossistema de várzea estuarina. A relação entre a urbe e a floresta amazônica é um laboratório vivo de manejo sustentável e adaptação humana.</p>
                     </div>
 
-                    <div class="sust-card">
+                    <div class="sust-item">
                         <div class="sust-icon">🌱</div>
                         <h4>Bioeconomia e Saberes</h4>
                         <p>O estado do Pará lidera iniciativas de transição para uma economia baseada na floresta em pé, valorizando o extrativismo sustentável do açaí, cacau nativo, óleos e essências manejadas por gerações.</p>
                     </div>
 
-                    <div class="sust-card">
+                    <div class="sust-item">
                         <div class="sust-icon">🤝</div>
                         <h4>Protagonismo Tradicional</h4>
                         <p>Povos indígenas, ribeirinhos, quilombolas e extrativistas são os guardiões históricos da sociobiodiversidade. O congresso atua como ponte para integrar esses saberes ancestrais às discussões científicas globais.</p>
@@ -333,6 +271,7 @@
                     <li><a href="inscricoes.html">Inscrições</a></li>
                     <li><a href="evento.html">O Evento</a></li>
                     <li><a href="belem.html" class="active">Sobre Belém</a></li>
+                    <li><a href="comissao.html">Comissão Organizadora</a></li>
                     <li><a href="contato.html">Contato</a></li>
                 </ul>
             </div>
@@ -351,6 +290,24 @@
         ↑
     </button>
     
-    <script src="../script.js?v=12"></script>
+    <div class="modal-overlay" id="modal-aviso" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" id="modal-aviso-fechar" aria-label="Fechar">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">Será anunciado assim que a decisão sobre estas propostas for tomada.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-aviso-schedule" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" aria-label="Fechar">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">A programação da conferência será publicada aqui assim que as decisões sobre as propostas e artigos forem tomadas e os participantes estiverem inscritos na conferência.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../script.js?v=15"></script>
 </body>
 </html>

@@ -14,6 +14,17 @@ class PortalIntegrationTests(TestCase):
             content = b"".join(response.streaming_content)
             self.assertEqual(content, (settings.BASE_DIR.parent / filename).read_bytes())
 
+    def test_contact_and_committee_pages_are_served_in_all_languages(self):
+        for language in ("", "pt-br", "es", "fr"):
+            for page in ("contato", "comissao"):
+                url = f"/{language}/{page}.html" if language else f"/{page}.html"
+                filename = f"{language}/{page}.html" if language else f"{page}.html"
+                with self.subTest(url=url):
+                    response = self.client.get(url)
+                    self.assertEqual(response.status_code, 200)
+                    content = b"".join(response.streaming_content)
+                    self.assertEqual(content, (settings.BASE_DIR.parent / filename).read_bytes())
+
     def test_legacy_login_and_submission_paths_lead_to_real_protected_flow(self):
         self.assertRedirects(self.client.get("/sistema-login.html"), reverse("accounts:login"))
         self.assertRedirects(self.client.get("/pt-br/sistema-login.html"), reverse("accounts:login"))
@@ -23,7 +34,10 @@ class PortalIntegrationTests(TestCase):
         self.assertNotContains(response, "Nova Submissão de Trabalho")
 
     def test_only_public_assets_are_exposed_by_static_finders(self):
-        self.assertEqual(Path(finders.find("portal/style.css")), settings.BASE_DIR.parent / "style.css")
+        self.assertEqual(
+            Path(finders.find("portal/style.css")),
+            settings.BASE_DIR / "static" / "portal" / "style.css",
+)
         self.assertTrue(finders.find("accounts/account.js"))
         for path in ("portal/backend/.env", "portal/backend/.local/django-secret-key", "portal/README.md", "portal/../backend/manage.py"):
             self.assertIsNone(finders.find(path))

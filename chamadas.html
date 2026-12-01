@@ -5,18 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CHAGS 14 | Calls for Papers</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <style>        
-    
-        @media (min-width: 1025px) {
-            .nav-links a {
-                font-size: 0.78rem !important; 
-            }
-            .nav-links {
-                gap: 1rem !important;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
     <header>
@@ -27,16 +16,17 @@
                 <img src="images/logos/logo-nevada.jpg" alt="Logo University of Nevada" class="logo-placeholder">
             </div>
             
+            
             <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="chamadas.html">Calls for Papers</a></li>
-                <li><a href="artigos-aceitos.html">Accepted Papers</a></li>
-                <li><a href="programacao.html">Schedule</a></li>
-                <li><a href="atracoes.html">Attractions</a></li>
+                <li><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="chamadas.html">Calls for Proposals</a></li>
+                <li><a href="javascript:void(0)" class="btn-aviso-modal" >Accepted Proposals</a></li>
+                <li><a href="javascript:void(0)" class="btn-aviso-schedule">Schedule</a></li>
                 <li><a href="inscricoes.html">Registration</a></li>
                 <li><a href="evento.html">The Event</a></li>
                 <li><a href="belem.html">About Belém</a></li>
                 <li><a href="hospedagem.html">Accommodation</a></li>
+                <li><a href="comissao.html">Organizing Committee</a></li>
                 <li><a href="contato.html">Contact</a></li>
             </ul>
             
@@ -62,26 +52,26 @@
     </header>
 
     <main>
-        <section class="chamadas-hero container card hidden">
+        <section class="chamadas-hero container hidden">
             <div class="chamadas-texto-area">
                 <span class="badge-text">2027 CALL</span>
                 <h1 class="page-title">Call for Papers.</h1>
                 <p>In its 14th edition, which will be held from <strong>July 12 to 16, 2027, in Belém-PA, Brazil</strong>, the event will accept brief documents on works in progress or potential topics for roundtables, sessions, and conversation circles.</p>
-                <a href="sistema-login.html" class="btn-large" style="margin-top: 20px;">Submit Your Paper Here</a>
+                <a href="sistema-login.html" class="btn-large mt-20">Submit Your Paper Here</a>
             </div>
-            <div class="datas-card">
+            <div class="datas-panel">
                 <div class="datas-header">IMPORTANT DATES</div>
                 <ul class="datas-list">
-                    <li><span class="data-numero">01</span><div class="data-info"><span class="data-titulo">Submissions open</span><span class="data-valor">Feb 15, 2027</span></div></li>
-                    <li><span class="data-numero">02</span><div class="data-info"><span class="data-titulo">Submissions close</span><span class="data-valor">Apr 30, 2027</span></div></li>
-                    <li><span class="data-numero">03</span><div class="data-info"><span class="data-titulo">Evaluation results</span><span class="data-valor">May 30, 2027</span></div></li>
+                    <li><span class="data-numero">01</span><div class="data-info"><span class="data-titulo">Submissions open</span><span class="data-valor">Dec 22, 2026</span></div></li>
+<!--                    <li><span class="data-numero">02</span><div class="data-info"><span class="data-titulo">Submissions close</span><span class="data-valor">Apr 30, 2027</span></div></li>
+                    <li><span class="data-numero">03</span><div class="data-info"><span class="data-titulo">Evaluation results</span><span class="data-valor">May 30, 2027</span></div></li>-->
                 </ul>
             </div>
         </section>
 
-        <section class="topicos-section card hidden">
+        <section class="topicos-section hidden">
             <div class="container">
-                <h2 style="margin-bottom: 20px;">Topics of interest.</h2>
+                <h2 class="mb-20">Topics of interest.</h2>
                 <div class="topicos-grid">
                     <div class="topico-item"><span class="topico-num">01</span> Anthropology and Archaeology</div>
                     <div class="topico-item"><span class="topico-num">02</span> Bioeconomy and Sustainability</div>
@@ -93,11 +83,11 @@
             </div>
         </section>
 
-        <section class="container card hidden" style="padding-bottom: 80px;">
+        <section class="container pb-80 hidden">
             <div class="instrucoes-box">
                 <span class="badge-text">FOR AUTHORS</span>
-                <h2 style="margin-bottom: 15px;">Submission instructions.</h2>
-                <p style="margin-bottom: 15px;">Submitted works must be in the format of <strong>brief explanatory documents</strong> (3 to 5 pages in PDF), containing research abstracts or proposed topics for the event's roundtables.</p>
+                <h2 class="mb-15">Submission instructions.</h2>
+                <p class="mb-15">Submitted works must be in the format of <strong>brief explanatory documents</strong> (3 to 5 pages in PDF), containing research abstracts or proposed topics for the event's roundtables.</p>
                 <p>Submission is exclusively electronic through the <strong>Participant Area</strong>. Accepted languages are Portuguese, English, and Spanish.</p>
             </div>
         </section>
@@ -119,12 +109,13 @@
                     <li><a href="atracoes.html">Attractions</a></li>
                     <li><a href="inscricoes.html">Registration</a></li>
                     <li><a href="evento.html">The Event</a></li>
+                    <li><a href="comissao.html">Organizing Committee</a></li>
                     <li><a href="contato.html">Contact</a></li>
                 </ul>
             </div>
             <div class="footer-col-redes">
                 <h4 class="footer-title">INFORMATION</h4>
-                <ul class="footer-links-grid" style="grid-template-columns: 1fr;">
+                <ul class="footer-links-grid footer-col-unica">
                     <li><a href="sistema-login.html">Participant Area</a></li>
                     <li><a href="https://ishgr.org" target="_blank">ISHGR Website</a></li>
                 </ul>
@@ -132,7 +123,25 @@
         </div>
         <div class="sub-footer"><div class="container sub-footer-flex"><p>&copy; CHAGS 14 2027 - All rights reserved</p><p>July 12–16 - Belém, Pará - Brazil</p></div></div>
     </footer>
-    <script src="script.js"></script>
+    <div class="modal-overlay" id="modal-aviso" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" id="modal-aviso-fechar" aria-label="Close">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">To be announced once decision is made on these proposals.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-aviso-schedule" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" aria-label="Close">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">The conference program will be posted here once decisions are made on proposals and papers and participants have registered for the conference.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=15"></script>
     <button id="btn-voltar-topo" class="btn-voltar-topo" aria-label="Voltar ao topo"> 
         ↑
     </button>

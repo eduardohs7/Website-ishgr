@@ -5,19 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CHAGS 14 | Chamadas</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css"></head>
-
-    <style>
-        /* Ajuste exclusivo para a navbar em português respirar melhor */
-        @media (min-width: 1025px) {
-            .nav-links a {
-                font-size: 0.78rem !important; 
-            }
-            .nav-links {
-                gap: 1rem !important;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="../style.css?v=22"></head>
 
 </head>
 <body>
@@ -35,13 +23,13 @@
                 <!-- Estes links ficam normais, pois navegam dentro da pasta pt-br -->
                 <li><a href="index.html">Home</a></li>
                 <li><a href="chamadas.html">Chamadas</a></li>
-                <li><a href="artigos-aceitos.html">Trabalhos</a></li>
-                <li><a href="programacao.html">Programação</a></li>
-                <li><a href="atracoes.html">Atrações</a></li>
+                <li><a href="javascript:void(0)" class="btn-aviso-modal" >Trabalhos</a></li>
+                <li><a href="javascript:void(0)" class="btn-aviso-schedule">Programação</a></li>
                 <li><a href="inscricoes.html">Inscrições</a></li>
                 <li><a href="evento.html">O Evento</a></li>
                 <li><a href="belem.html">Sobre Belém</a></li>
                 <li><a href="hospedagem.html">Hospedagem</a></li>
+                <li><a href="comissao.html">Comissão Organizadora</a></li>
                 <li><a href="contato.html">Contato</a></li>
             </ul>
             
@@ -64,26 +52,28 @@
     </header>
 
     <main>
+
+
         <section class="chamadas-hero container">
             <div class="chamadas-texto-area">
                 <span class="badge-text">CHAMADA 2027</span>
                 <h1 class="page-title">Chamada de Trabalhos.</h1>
                 <p>Em sua 14ª edição, que será realizada de <strong>12 a 16 de julho de 2027, em Belém-PA</strong>, o evento aceitará breves documentos sobre trabalhos em andamento ou possíveis pautas para composição de mesas, sessões e rodas de conversa.</p>
-                <a href="sistema-login.html" class="btn-large" style="margin-top: 20px;">Enviar Trabalho Aqui</a>
+                <a href="sistema-login.html" class="btn-large mt-20">Enviar Trabalho Aqui</a>
             </div>
-            <div class="datas-card">
+            <div class="datas-panel">
                 <div class="datas-header">DATAS IMPORTANTES</div>
                 <ul class="datas-list">
-                    <li><span class="data-numero">01</span><div class="data-info"><span class="data-titulo">Abertura de submissões</span><span class="data-valor">15/02/2027</span></div></li>
-                    <li><span class="data-numero">02</span><div class="data-info"><span class="data-titulo">Encerramento dos envios</span><span class="data-valor">30/04/2027</span></div></li>
-                    <li><span class="data-numero">03</span><div class="data-info"><span class="data-titulo">Resultado da avaliação</span><span class="data-valor">30/05/2027</span></div></li>
+                    <li><span class="data-numero">01</span><div class="data-info"><span class="data-titulo">Abertura de submissões</span><span class="data-valor">22/12/2026</span></div></li>
+<!--                <li><span class="data-numero">02</span><div class="data-info"><span class="data-titulo">Encerramento dos envios</span><span class="data-valor">30/04/2027</span></div></li>
+                    <li><span class="data-numero">03</span><div class="data-info"><span class="data-titulo">Resultado da avaliação</span><span class="data-valor">30/05/2027</span></div></li>--> 
                 </ul>
             </div>
         </section>
 
         <section class="topicos-section">
             <div class="container">
-                <h2 style="margin-bottom: 20px;">Tópicos de interesse.</h2>
+                <h2 class="mb-20">Tópicos de interesse.</h2>
                 <div class="topicos-grid">
                     <div class="topico-item"><span class="topico-num">01</span> Antropologia e Arqueologia</div>
                     <div class="topico-item"><span class="topico-num">02</span> Bioeconomia e Sustentabilidade</div>
@@ -95,11 +85,11 @@
             </div>
         </section>
 
-        <section class="container" style="padding-bottom: 80px;">
+        <section class="container pb-80">
             <div class="instrucoes-box">
                 <span class="badge-text">PARA AUTORES</span>
-                <h2 style="margin-bottom: 15px;">Instruções de submissão.</h2>
-                <p style="margin-bottom: 15px;">Os trabalhos submetidos devem ter o formato de <strong>breves documentos explicativos</strong> (3 a 5 páginas em PDF), contendo resumos das pesquisas ou propostas de pautas para as mesas do evento.</p>
+                <h2 class="mb-15">Instruções de submissão.</h2>
+                <p class="mb-15">Os trabalhos submetidos devem ter o formato de <strong>breves documentos explicativos</strong> (3 a 5 páginas em PDF), contendo resumos das pesquisas ou propostas de pautas para as mesas do evento.</p>
                 <p>A submissão é exclusivamente eletrônica por meio da <strong>Área do Participante</strong>. Os idiomas aceitos são português, inglês e espanhol.</p>
             </div>
         </section>
@@ -121,12 +111,13 @@
                     <li><a href="atracoes.html">Atrações</a></li>
                     <li><a href="inscricoes.html">Inscrições</a></li>
                     <li><a href="evento.html">O Evento</a></li>
+                    <li><a href="comissao.html">Comissão Organizadora</a></li>
                     <li><a href="contato.html">Contato</a></li>
                 </ul>
             </div>
             <div class="footer-col-redes">
                 <h4 class="footer-title">INFORMAÇÕES</h4>
-                <ul class="footer-links-grid" style="grid-template-columns: 1fr;">
+                <ul class="footer-links-grid footer-col-unica">
                     <li><a href="sistema-login.html">Área do Participante</a></li>
                     <li><a href="https://ishgr.org" target="_blank">Site da ISHGR</a></li>
                 </ul>
@@ -139,6 +130,24 @@
         ↑
     </button>
 
-    <script src="../script.js?v=12"></script>
+    <div class="modal-overlay" id="modal-aviso" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" id="modal-aviso-fechar" aria-label="Fechar">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">Será anunciado assim que a decisão sobre estas propostas for tomada.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-aviso-schedule" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" aria-label="Fechar">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">A programação da conferência será publicada aqui assim que as decisões sobre as propostas e artigos forem tomadas e os participantes estiverem inscritos na conferência.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../script.js?v=15"></script>
 </body>
 </html>

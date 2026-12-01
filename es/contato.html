@@ -5,111 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CHAGS 14 | Contacto</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../style.css?v=22">
     
     <!-- CSS Exclusivo da Página de Contato -->
-    <style>
-        /* Centralização Geral */
-        .header-centralizado {
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .header-centralizado .page-desc {
-            margin: 0 auto;
-        }
-        .texto-centralizado {
-            text-align: center;
-            margin: 0 auto;
-        }
-
-        /* Page Header */
-        .page-header-contato {
-            border-bottom: none;
-            margin-bottom: 0;
-        }
-
-        /* Área de Atendimento (Hero) */
-        .contato-hero-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        .contato-horario {
-            font-size: 1.1rem;
-            margin-bottom: 20px;
-        }
-        .contato-tempo {
-            color: var(--text-body);
-            margin-bottom: 30px;
-        }
-        .contato-atalhos-lista {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            align-items: center;
-            width: 100%;
-        }
-        .atalho-card {
-            width: 100%;
-            max-width: 350px;
-        }
-        .atalho-titulo {
-            font-size: 1.2rem;
-            margin-bottom: 5px;
-        }
-        .atalho-email {
-            color: #CBD5E0;
-            font-size: 0.95rem;
-        }
-
-        /* Comissão Organizadora */
-        .comissao-section {
-            padding: 60px 0 100px;
-        }
-        .comissao-titulo {
-            margin-bottom: 40px;
-            font-size: 2rem;
-        }
-        .equipe-info-centralizada {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-        .badge-equipe {
-            background: #E2E8F0;
-            color: var(--text-dark);
-            display: inline-block;
-            width: fit-content;
-            margin-bottom: 10px;
-        }
-        .equipe-nome {
-            font-size: 1.1rem;
-            margin-bottom: 5px;
-        }
-        .equipe-inst {
-            font-size: 0.85rem;
-            color: var(--text-body);
-        }
-        .footer-col-unica {
-            grid-template-columns: 1fr;
-        }
-
-        /* Ajuste exclusivo para a navbar respirar melhor */
-        @media (min-width: 1025px) {
-            .nav-links a {
-                font-size: 0.78rem !important; 
-            }
-            .nav-links {
-                gap: 1rem !important;
-            }
-        }
-    </style>
 </head>
 <body>
     <header>
@@ -126,13 +24,13 @@
                 <!-- Estes links ficam normais, pois navegam dentro da pasta -->
                 <li><a href="index.html">Inicio</a></li>
                 <li><a href="chamadas.html">Convocatorias</a></li>
-                <li><a href="artigos-aceitos.html">Trabajos</a></li>
-                <li><a href="programacao.html">Programa</a></li>
-                <li><a href="atracoes.html">Atracciones</a></li>
+                <li><a href="javascript:void(0)" class="btn-aviso-modal" >Trabajos</a></li>
+                <li><a href="javascript:void(0)" class="btn-aviso-schedule">Programa</a></li>
                 <li><a href="inscricoes.html">Inscripciones</a></li>
                 <li><a href="evento.html">El Evento</a></li>
                 <li><a href="belem.html">Sobre Belém</a></li>
                 <li><a href="hospedagem.html">Alojamiento</a></li>
+                <li><a href="comissao.html">Comité Organizador</a></li>
                 <li><a href="contato.html" class="active">Contacto</a></li>
             </ul>
             
@@ -144,9 +42,9 @@
                 <div class="lang-dropdown">
                     <button class="lang-btn">ES <span>▼</span></button>
                     <div class="lang-content">
-                        <a href="../index.html">EN</a>
-                        <a href="../pt-br/index.html">PT-BR</a>
-                        <a href="../fr/index.html">FR</a>
+                        <a href="../contato.html">EN</a>
+                        <a href="../pt-br/contato.html">PT-BR</a>
+                        <a href="../fr/contato.html">FR</a>
                     </div>
                 </div>
             </div> <!-- 🚨 Correção estrutural: div nav-actions fechada aqui -->
@@ -156,6 +54,8 @@
     </header>
 
     <main>
+
+
         <div class="page-header page-header-contato">
             <div class="container header-centralizado">
                 <span class="badge-text">CONTÁCTENOS</span>
@@ -172,7 +72,7 @@
                 </div>
                 
                 <div class="contato-atalhos-lista">
-                    <a href="mailto:contato@chags14.org" class="atalho-card">
+                    <a href="mailto:contato@chags14.org" class="atalho-link">
                         <div class="atalho-icon">✉️</div>
                         <h3 class="atalho-titulo">Correo Oficial</h3>
                         <p class="atalho-email">contato@chags14.org</p>
@@ -181,41 +81,6 @@
             </div>
         </section>
 
-        <section class="container comissao-section">
-            <h2 class="comissao-titulo texto-centralizado">Comité Organizador</h2>
-            
-            <div class="equipe-grid">
-                <!-- Membro 1 -->
-                <div class="equipe-card">
-                    <div class="equipe-foto">👤</div>
-                    <div class="equipe-info equipe-info-centralizada">
-                        <span class="type-badge badge-equipe">COORDINACIÓN GENERAL</span>
-                        <h3 class="equipe-nome">Dr. Carlos Eduardo Almeida</h3>
-                        <p class="equipe-inst">Museu Paraense Emílio Goeldi (MPEG)</p>
-                    </div>
-                </div>
-
-                <!-- Membro 2 -->
-                <div class="equipe-card">
-                    <div class="equipe-foto">👤</div>
-                    <div class="equipe-info equipe-info-centralizada">
-                        <span class="type-badge badge-equipe">COMITÉ CIENTÍFICO</span>
-                        <h3 class="equipe-nome">Dra. Maria de Fátima Souza</h3>
-                        <p class="equipe-inst">Universidade Federal do Pará (UFPA)</p>
-                    </div>
-                </div>
-
-                <!-- Membro 3 -->
-                <div class="equipe-card">
-                    <div class="equipe-foto">👤</div>
-                    <div class="equipe-info equipe-info-centralizada">
-                        <span class="type-badge badge-equipe">RELACIONES INTERNACIONALES</span>
-                        <h3 class="equipe-nome">Dr. Louis Forline</h3>
-                        <p class="equipe-inst">University of Nevada (UNLV)</p>
-                    </div>
-                </div>
-            </div>
-        </section>
     </main>
 
     <footer class="site-footer">
@@ -236,6 +101,7 @@
                     <li><a href="evento.html">El Evento</a></li>
                     <li><a href="belem.html">Sobre Belém</a></li>
                     <li><a href="hospedagem.html">Alojamiento</a></li>
+                    <li><a href="comissao.html">Comité Organizador</a></li>
                     <li><a href="contato.html" class="active">Contacto</a></li>
                 </ul>
             </div>
@@ -253,6 +119,24 @@
         ↑
     </button>
 
-    <script src="../script.js?v=12"></script>
+    <div class="modal-overlay" id="modal-aviso" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" id="modal-aviso-fechar" aria-label="Cerrar">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">Se anunciará una vez que se tome una decisión sobre estas propuestas.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-aviso-schedule" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" aria-label="Cerrar">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">El programa de la conferencia se publicará aquí una vez que se tomen las decisiones sobre las propuestas y artículos y los participantes se hayan registrado para la conferencia.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../script.js?v=15"></script>
 </body>
 </html>

@@ -5,103 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CHAGS 14 | Inscrições</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../style.css?v=22">
     
     <!-- CSS Exclusivo da Página de Inscrições -->
-    <style>
-        /* Centralização do cabeçalho */
-        .header-centralizado {
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .header-centralizado .page-desc {
-            margin: 0 auto;
-        }
-
-        /* Centralização da Tabela e do Conteúdo Principal */
-        .secao-numerada {
-            max-width: 850px; /* Define uma largura máxima elegante */
-            margin: 0 auto 60px auto; /* Centraliza todo o bloco no meio da tela */
-        }
-        
-        .secao-header-flex {
-            display: flex;
-            gap: 20px;
-            align-items: baseline;
-            margin-bottom: 30px;
-            justify-content: center; /* Centraliza os títulos "01" e "02" */
-        }
-
-        /* Estilos estruturais e tipográficos */
-        .secao-padding {
-            padding-bottom: 80px;
-        }
-        .tabela-cabecalho-texto {
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-        .linha-titulo {
-            display: block;
-            font-weight: 600;
-            color: var(--text-dark);
-        }
-        .linha-subtitulo {
-            font-size: 0.85rem;
-            color: var(--text-body);
-        }
-        .valor-destaque {
-            color: var(--accent);
-            font-size: 1.2rem;
-        }
-        .info-bloco {
-            background: var(--bg-section);
-            padding: 30px;
-            border-radius: 4px;
-            border: 1px solid var(--border-color);
-        }
-        .info-bloco h4 {
-            margin-bottom: 15px;
-            font-size: 1.1rem;
-            color: var(--text-dark);
-        }
-        .info-bloco p.desc-principal {
-            font-size: 0.95rem;
-            margin-bottom: 10px;
-        }
-        .info-bloco ul {
-            padding-left: 20px;
-            font-size: 0.95rem;
-            color: var(--text-dark);
-        }
-        .info-bloco p.nota-rodape {
-            font-size: 0.85rem;
-            margin-top: 15px;
-            color: var(--text-body);
-        }
-        .cta-container {
-            text-align: center;
-            margin-top: 50px;
-        }
-        .cta-container p {
-            margin-bottom: 20px;
-            font-size: 1.1rem;
-        }
-        .footer-col-unica {
-            grid-template-columns: 1fr;
-        }
-
-        /* Ajuste exclusivo para a navbar em português respirar melhor */
-        @media (min-width: 1025px) {
-            .nav-links a {
-                font-size: 0.78rem !important; 
-            }
-            .nav-links {
-                gap: 1rem !important;
-            }
-        }
-    </style>
 </head>
 <body>
     <header>
@@ -118,13 +24,13 @@
                 <!-- Estes links ficam normais, pois navegam dentro da pasta pt-br -->
                 <li><a href="index.html">Home</a></li>
                 <li><a href="chamadas.html">Chamadas</a></li>
-                <li><a href="artigos-aceitos.html">Trabalhos</a></li>
-                <li><a href="programacao.html">Programação</a></li>
-                <li><a href="atracoes.html">Atrações</a></li>
+                <li><a href="javascript:void(0)" class="btn-aviso-modal" >Trabalhos</a></li>
+                <li><a href="javascript:void(0)" class="btn-aviso-schedule">Programação</a></li>
                 <li><a href="inscricoes.html">Inscrições</a></li>
                 <li><a href="evento.html">O Evento</a></li>
                 <li><a href="belem.html">Sobre Belém</a></li>
                 <li><a href="hospedagem.html">Hospedagem</a></li>
+                <li><a href="comissao.html">Comissão Organizadora</a></li>
                 <li><a href="contato.html">Contato</a></li>
             </ul>
             
@@ -147,6 +53,8 @@
     </header>
 
     <main>
+
+
         <div class="page-header">
             <div class="container header-centralizado">
                 <span class="badge-text">PARTICIPE DO CHAGS 14</span>
@@ -190,6 +98,7 @@
                     <li><a href="inscricoes.html">Inscrições</a></li>
                     <li><a href="evento.html">O Evento</a></li>
                     <li><a href="belem.html" class="active">Sobre Belém</a></li>
+                    <li><a href="comissao.html">Comissão Organizadora</a></li>
                     <li><a href="contato.html">Contato</a></li>
                 </ul>
             </div>
@@ -208,6 +117,24 @@
         ↑
     </button>
     
-    <script src="../script.js?v=12"></script>
+    <div class="modal-overlay" id="modal-aviso" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" id="modal-aviso-fechar" aria-label="Fechar">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">Será anunciado assim que a decisão sobre estas propostas for tomada.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-aviso-schedule" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" aria-label="Fechar">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">A programação da conferência será publicada aqui assim que as decisões sobre as propostas e artigos forem tomadas e os participantes estiverem inscritos na conferência.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../script.js?v=15"></script>
 </body>
 </html>

@@ -1,4 +1,6 @@
+import os
 from pathlib import Path
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
@@ -19,6 +21,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "config.observability.RequestDiagnosticsMiddleware",
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -75,7 +78,12 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 LANGUAGE_CODE = "pt-br"
-LANGUAGES = [("pt-br", "Português"), ("en", "English"), ("es", "Español")]
+LANGUAGES = [
+    ("pt-br", "Português"),
+    ("en", "English"),
+    ("es", "Español"),
+    ("fr", "Français"),
+]
 TIME_ZONE = "America/Belem"
 USE_I18N = True
 LOCALE_PATHS = [BASE_DIR / "locale"]
@@ -84,7 +92,10 @@ LANGUAGE_COOKIE_SAMESITE = "Lax"
 USE_TZ = True
 
 STATIC_URL = "/static/"
-STATIC_ROOT = BASE_DIR / ".local" / "static"
+STATIC_ROOT = Path(os.environ.get("CHAGS_STATIC_ROOT", BASE_DIR / ".local" / "static"))
+# Gunicorn serves the collected release, including in the local Compose environment.
+WHITENOISE_USE_FINDERS = False
+WHITENOISE_AUTOREFRESH = False
 # No public media URL is registered. Downloads will require authorization.
 MEDIA_ROOT = BASE_DIR / ".local" / "private-media"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
@@ -119,9 +130,10 @@ STAFF_MFA_ENROLLMENT_AGE = 600
 STAFF_MFA_ISSUER = "CHAGS 14"
 STATICFILES_DIRS = [
     BASE_DIR / "static",
-    ("portal/images", BASE_DIR.parent / "images"),
+    (os.path.normpath("portal/images"), BASE_DIR.parent / "images"),
 ]
 STATICFILES_FINDERS = [
+    "config.staticfiles.PortalImageFinder",
     "django.contrib.staticfiles.finders.FileSystemFinder",
     "django.contrib.staticfiles.finders.AppDirectoriesFinder",
     "config.staticfiles.PortalStyleFinder",

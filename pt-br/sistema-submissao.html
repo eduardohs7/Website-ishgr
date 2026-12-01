@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CHAGS 14 | Submissão de Trabalhos</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css"></head>
-</head>
+    <link rel="stylesheet" href="../style.css?v=22"></head>
 <body>
     <header>
     <!-- Cabeçalho e Navbar -->
@@ -22,13 +21,13 @@
                 <!-- Estes links ficam normais, pois navegam dentro da pasta pt-br -->
                 <li><a href="index.html">Home</a></li>
                 <li><a href="chamadas.html">Chamadas</a></li>
-                <li><a href="artigos-aceitos.html">Trabalhos</a></li>
-                <li><a href="programacao.html">Programação</a></li>
-                <li><a href="atracoes.html">Atrações</a></li>
+                <li><a href="javascript:void(0)" class="btn-aviso-modal" >Trabalhos</a></li>
+                <li><a href="javascript:void(0)" class="btn-aviso-schedule">Programação</a></li>
                 <li><a href="inscricoes.html">Inscrições</a></li>
                 <li><a href="evento.html">O Evento</a></li>
                 <li><a href="belem.html">Sobre Belém</a></li>
                 <li><a href="hospedagem.html">Hospedagem</a></li>
+                <li><a href="comissao.html">Comissão Organizadora</a></li>
                 <li><a href="contato.html">Contato</a></li>
             </ul>
             
@@ -50,35 +49,59 @@
         </nav>
     </header>
 
-    <main class="dashboard-container">
+    <main>
+    <div class="banner-gradient">
+      <section class="hero-section container" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <span class="badge-top">14ª EDIÇÃO <span aria-hidden="true">·</span> 2027</span>
+          <p class="hero-kicker">International Society for Hunter-Gatherer Research</p>
+          <h1 class="hero-title" id="hero-title">CHAGS 14<span class="hero-subtitle">Still We Rise</span></h1>
+          <p class="hero-desc">Pesquisa, ensino e inovação sobre sociedades caçadoras-coletoras reunidos no coração de Belém, Pará, Brasil.</p>
+          <div class="hero-buttons">
+            <a href="evento.html" class="btn-accent">Conheça o Evento</a>
+            <a href="chamadas.html" class="btn-outline">Chamada de Trabalhos</a>
+          </div>
+          <div class="hero-footer-info" aria-label="Detalhes da conferência">
+            <div class="info-block"><span class="info-label">DATA</span><span class="info-data">12 a 16 de jul</span></div>
+            <div class="info-block"><span class="info-label">LOCAL</span><span class="info-data">Belém, Pará, Brasil</span></div>
+            <div class="info-block"><span class="info-label">SEDE</span><span class="info-data">UFPA e Museu Goeldi</span></div>
+          </div>
+        </div>
+        <div class="hero-image-container">
+          <img src="../images/logos/Imagemlogoish0pn.png" alt="Arte oficial CHAGS 14 – Still We Rise" class="hero-img-placeholder">
+          <span class="hero-image-caption"></span>
+        </div>
+      </section>
+    </div>
+    <div class="dashboard-container">
         <div class="dashboard-header">
             <div>
                 <span class="badge-text">PAINEL DO AUTOR</span>
-                <h1 style="font-size: 2.2rem; color: var(--text-dark);">Bem-vindo(a), Pesquisador(a).</h1>
+                <h1>Bem-vindo(a), Pesquisador(a).</h1>
             </div>
             <div>
-                <span style="font-size: 0.9rem; color: var(--text-body);">Conta conectada: <strong>autor@universidade.edu</strong></span>
+                <span class="dash-account-meta">Conta conectada: <strong>autor@universidade.edu</strong></span>
             </div>
         </div>
 
         <div class="dashboard-grid">
             <!-- Sidebar do Painel -->
             <div class="dash-sidebar">
-                <h4 style="font-size: 0.85rem; letter-spacing: 1px; color: var(--text-dark);">NAVEGAÇÃO DO PAINEL</h4>
+                <h4>NAVEGAÇÃO DO PAINEL</h4>
                 <ul class="dash-menu">
                     <li><a href="#" class="active">Meus Trabalhos / Submissões</a></li>
                     <li><a href="#">Dados Cadastrais</a></li>
                     <li><a href="#">Comprovantes de Inscrição</a></li>
-                    <li><a href="sistema-login.html" style="color: #E53E3E;">Encerrar Sessão</a></li>
+                    <li><a href="sistema-login.html" class="dash-logout-link">Encerrar Sessão</a></li>
                 </ul>
             </div>
 
             <!-- Conteúdo Principal do Painel -->
             <div class="dash-content-box">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <div class="dash-box-header">
                     <div>
                         <h2>Nova Submissão de Trabalho</h2>
-                        <p style="font-size: 0.9rem; color: var(--text-body);">Preencha os campos abaixo para submeter sua proposta ao comitê científico.</p>
+                        <p>Preencha os campos abaixo para submeter sua proposta ao comitê científico.</p>
                     </div>
                 </div>
 
@@ -123,13 +146,14 @@
 
                     <div class="form-group">
                         <label>ANEXAR DOCUMENTO EM PDF (BREVE RELATÓRIO / ARTIGO)</label>
-                        <input type="file" class="form-control" accept=".pdf" required style="padding: 10px;">
-                        <span style="font-size: 0.75rem; color: var(--text-body); display: block; margin-top: 5px;">Formato aceito exclusivamente em PDF (Máx. 10MB).</span>
+                        <input type="file" class="form-control" accept=".pdf" required>
+                        <span class="form-help-text">Formato aceito exclusivamente em PDF (Máx. 10MB).</span>
                     </div>
 
-                    <button type="submit" class="btn-submit-full" style="margin-top: 30px;">Enviar Proposta para Avaliação</button>
+                    <button type="submit" class="btn-submit-full mt-30">Enviar Proposta para Avaliação</button>
                 </form>
             </div>
+        </div>
         </div>
     </main>
 
@@ -149,7 +173,7 @@
             </div>
             <div class="footer-col-redes">
                 <h4 class="footer-title">INFORMAÇÕES</h4>
-                <ul class="footer-links-grid" style="grid-template-columns: 1fr;">
+                <ul class="footer-links-grid footer-col-unica">
                     <li><a href="sistema-login.html">Área do Participante</a></li>
                     <li><a href="https://ishgr.org" target="_blank">Site da ISHGR</a></li>
                 </ul>
@@ -162,6 +186,24 @@
         ↑
     </button>
     
-    <script src="../script.js?v=12"></script>
+    <div class="modal-overlay" id="modal-aviso" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" id="modal-aviso-fechar" aria-label="Fechar">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">Será anunciado assim que a decisão sobre estas propostas for tomada.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-aviso-schedule" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" aria-label="Fechar">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">A programação da conferência será publicada aqui assim que as decisões sobre as propostas e artigos forem tomadas e os participantes estiverem inscritos na conferência.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../script.js?v=15"></script>
 </body>
 </html>

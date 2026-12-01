@@ -5,18 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CHAGS 14 | Contributions Acceptées</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css">
-        <style>
-        /* Ajuste exclusivo para a navbar respirar melhor */
-        @media (min-width: 1025px) {
-            .nav-links a {
-                font-size: 0.78rem !important; 
-            }
-            .nav-links {
-                gap: 1rem !important;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="../style.css?v=22">
 </head>
 <body>
     <header>
@@ -33,13 +22,13 @@
                 <!-- Estes links ficam normais, pois navegam dentro da pasta -->
                 <li><a href="index.html">Accueil</a></li>
                 <li><a href="chamadas.html">Appels</a></li>
-                <li><a href="artigos-aceitos.html">Contributions</a></li>
-                <li><a href="programacao.html">Programme</a></li>
-                <li><a href="atracoes.html">Intervenants</a></li>
+                <li><a href="javascript:void(0)" class="btn-aviso-modal" >articles acceptés</a></li>
+                <li><a href="javascript:void(0)" class="btn-aviso-schedule">Programme</a></li>
                 <li><a href="inscricoes.html">Inscriptions</a></li>
                 <li><a href="evento.html">L'Événement</a></li>
                 <li><a href="belem.html">À propos de Belém</a></li>
                 <li><a href="hospedagem.html">Hébergement</a></li>
+                <li><a href="comissao.html">Comité d'organisation</a></li>
                 <li><a href="contato.html">Contact</a></li>
             </ul>
             
@@ -63,6 +52,8 @@
     </header>
 
     <main>
+
+
         <div class="page-header">
             <div class="container">
                 <span class="badge-text">RÉSULTATS</span>
@@ -71,7 +62,7 @@
             </div>
         </div>
 
-        <section class="container" style="padding-bottom: 80px;">
+        <section class="container pb-80">
             <div class="filtros-box">
                 <div class="filtro-item">
                     <label>RECHERCHER UNE CONTRIBUTION</label>
@@ -88,24 +79,24 @@
                 </div>
             </div>
             
-            <p class="resultados-count" style="margin-bottom: 20px;"><strong>03</strong> contributions trouvées</p>
+            <p class="resultados-count resultados-count-margin"><strong>03</strong> contributions trouvées</p>
 
             <div class="trabalhos-lista">
                 <div class="trabalho-card">
                     <div class="trabalho-numero">01</div>
                     <div class="trabalho-conteudo">
-                        <div style="display: flex; gap: 10px; align-items: baseline;"><span class="trabalho-label">SUJET :</span><h3 style="font-size: 1.1rem; margin:0;" class="trabalho-titulo">Gestion Territoriale et Durabilité dans les Communautés de la Calha Norte</h3></div>
-                        <div style="display: flex; gap: 10px; align-items: baseline;"><span class="trabalho-label">AUTEURS :</span><p style="margin:0; font-size: 0.95rem;" class="trabalho-autores">Maria de Fátima Souza (UFPA, Brésil), Carlos Eduardo Almeida (MPEG, Brésil)</p></div>
-                        <div style="display: flex; gap: 10px; align-items: center;"><span class="trabalho-label">SUJET :</span><span class="topico-badge">Gestion des Ressources Naturelles</span></div>
+                        <div class="linha-info-baseline"><span class="trabalho-label">SUJET :</span><h3 class="trabalho-titulo trabalho-titulo-texto">Gestion Territoriale et Durabilité dans les Communautés de la Calha Norte</h3></div>
+                        <div class="linha-info-baseline"><span class="trabalho-label">AUTEURS :</span><p class="trabalho-autores trabalho-autores-texto">Maria de Fátima Souza (UFPA, Brésil), Carlos Eduardo Almeida (MPEG, Brésil)</p></div>
+                        <div class="linha-info-center"><span class="trabalho-label">SUJET :</span><span class="topico-badge">Gestion des Ressources Naturelles</span></div>
                     </div>
                 </div>
 
                 <div class="trabalho-card">
                     <div class="trabalho-numero">02</div>
                     <div class="trabalho-conteudo">
-                        <div style="display: flex; gap: 10px; align-items: baseline;"><span class="trabalho-label">SUJET :</span><h3 style="font-size: 1.1rem; margin:0;" class="trabalho-titulo">Le rôle des savoirs ancestraux face aux changements climatiques mondiaux</h3></div>
-                        <div style="display: flex; gap: 10px; align-items: baseline;"><span class="trabalho-label">AUTEURS :</span><p style="margin:0; font-size: 0.95rem;" class="trabalho-autores">Richard Lee (University of Nevada, É-U), Ana Clara Nunes (UFPA, Brésil)</p></div>
-                        <div style="display: flex; gap: 10px; align-items: center;"><span class="trabalho-label">SUJET :</span><span class="topico-badge">Changements Climatiques et Impacts</span></div>
+                        <div class="linha-info-baseline"><span class="trabalho-label">SUJET :</span><h3 class="trabalho-titulo trabalho-titulo-texto">Le rôle des savoirs ancestraux face aux changements climatiques mondiaux</h3></div>
+                        <div class="linha-info-baseline"><span class="trabalho-label">AUTEURS :</span><p class="trabalho-autores trabalho-autores-texto">Richard Lee (University of Nevada, É-U), Ana Clara Nunes (UFPA, Brésil)</p></div>
+                        <div class="linha-info-center"><span class="trabalho-label">SUJET :</span><span class="topico-badge">Changements Climatiques et Impacts</span></div>
                     </div>
                 </div>
             </div>
@@ -128,12 +119,13 @@
                     <li><a href="atracoes.html">Intervenants</a></li>
                     <li><a href="inscricoes.html">Inscriptions</a></li>
                     <li><a href="evento.html">L'Événement</a></li>
+                    <li><a href="comissao.html">Comité d'organisation</a></li>
                     <li><a href="contato.html">Contact</a></li>
                 </ul>
             </div>
             <div class="footer-col-redes">
                 <h4 class="footer-title">INFORMATIONS</h4>
-                <ul class="footer-links-grid" style="grid-template-columns: 1fr;">
+                <ul class="footer-links-grid footer-col-unica">
                     <li><a href="sistema-login.html">Espace Participant</a></li>
                     <li><a href="https://ishgr.org" target="_blank">Site de l'ISHGR</a></li>
                 </ul>
@@ -146,6 +138,24 @@
         ↑
     </button>
 
-    <script src="../script.js?v=12"></script>
+    <div class="modal-overlay" id="modal-aviso" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" id="modal-aviso-fechar" aria-label="Fermer">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">Sera annoncé une fois la décision prise sur ces propositions.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-aviso-schedule" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" aria-label="Fermer">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">Le programme de la conférence sera publié ici une fois que les décisions concernant les propositions et les articles auront été prises et que les participants se seront inscrits à la conférence.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../script.js?v=15"></script>
 </body>
 </html>

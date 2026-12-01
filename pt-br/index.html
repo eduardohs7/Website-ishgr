@@ -6,19 +6,7 @@
     <title>CHAGS 14 - Still We Rise | Home</title>
     <!-- Fonte única Sans-Serif para visual moderno e acadêmico -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css">
-    
-    <style>
-        /* Ajuste exclusivo para a navbar em português respirar melhor */
-        @media (min-width: 1025px) {
-            .nav-links a {
-                font-size: 0.78rem !important; 
-            }
-            .nav-links {
-                gap: 1rem !important;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="../style.css?v=22">
 </head>
 <body>
     <header>
@@ -35,19 +23,19 @@
                 <!-- Estes links ficam normais, pois navegam dentro da pasta pt-br -->
                 <li><a href="index.html">Home</a></li>
                 <li><a href="chamadas.html">Chamadas</a></li>
-                <li><a href="artigos-aceitos.html">Trabalhos</a></li>
-                <li><a href="programacao.html">Programação</a></li>
-                <li><a href="atracoes.html">Atrações</a></li>
+                <li><a href="javascript:void(0)" class="btn-aviso-modal" >Trabalhos</a></li>
+                <li><a href="javascript:void(0)" class="btn-aviso-schedule">Programação</a></li>
                 <li><a href="inscricoes.html">Inscrições</a></li>
                 <li><a href="evento.html">O Evento</a></li>
                 <li><a href="belem.html">Sobre Belém</a></li>
                 <li><a href="hospedagem.html">Hospedagem</a></li>
+                <li><a href="comissao.html">Comissão Organizadora</a></li>
                 <li><a href="contato.html">Contato</a></li>
             </ul>
             
             <div class="nav-actions">
                 <!-- Botão da Área do Participante agora vem primeiro -->
-                <a href="cadastro.html" class="btn-nav-login">Área do participante</a>
+                <a href="/conta/entrar/" class="btn-nav-login">Área do participante</a>
                 
                 <!-- Novo Dropdown de Idiomas à direita -->
                 <div class="lang-dropdown">
@@ -65,61 +53,47 @@
     
     <main>
         <!-- Banner Principal Full Width com Gradiente -->
-        <div class="banner-gradient">
-            <section class="hero-section container">
-                <div class="hero-content">
-                    <span class="badge-top">14ª EDIÇÃO - 2027</span>
-                    <h1 class="hero-title">CHAGS 14<br><span class="hero-subtitle">Still We Rise</span></h1>
-                    <p class="hero-desc">Pesquisa, ensino e inovação sobre sociedades caçadoras-coletoras reunidos no coração de Belém - Pará, Brasil.</p>
-                    
-                    <!-- ESTRUTURA DE BOTÕES CORRIGIDA: Força o 3º botão para a linha de baixo -->
-                    <div class="hero-buttons" style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 50px;">
-                        <!-- Linha 1: Dois botões principais -->
-                        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
-                            <a href="evento.html" class="btn-accent">Conheça o Evento</a>
-                            <a href="chamadas.html" class="btn-outline">Chamada de Trabalhos</a>
-                        </div>
-                    </div>
-                    
-                    <div class="hero-footer-info">
-                        <div class="info-block">
-                            <span class="info-label">DATA</span>
-                            <span class="info-data">12 a 16 de jul</span>
-                        </div>
-                        <div class="info-block">
-                            <span class="info-label">LOCAL</span>
-                            <span class="info-data">Belém - PA, Brasil</span>
-                        </div>
-                        <div class="info-block">
-                            <span class="info-label">SEDE</span>
-                            <span class="info-data">UFPA e Museu Goeldi</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="hero-image-container">
-                    <img src="../images/logos/Imagemlogoish0pn.png" alt="Featured Event Image" class="hero-img-placeholder">
-                </div>
-            </section>
+            <div class="banner-gradient">
+      <section class="hero-section container" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <span class="badge-top">14ª EDIÇÃO <span aria-hidden="true">·</span> 2027</span>
+          <p class="hero-kicker">International Society for Hunter-Gatherer Research</p>
+          <h1 class="hero-title" id="hero-title">CHAGS 14<span class="hero-subtitle">Still We Rise</span></h1>
+          <p class="hero-desc">Pesquisa, ensino e inovação sobre sociedades caçadoras-coletoras reunidos no coração de Belém, Pará, Brasil.</p>
+          <div class="hero-buttons">
+            <a href="evento.html" class="btn-accent">Conheça o Evento</a>
+            <a href="chamadas.html" class="btn-outline">Chamada de Trabalhos</a>
+          </div>
+          <div class="hero-footer-info" aria-label="Detalhes da conferência">
+            <div class="info-block"><span class="info-label">DATA</span><span class="info-data">12 a 16 de jul</span></div>
+            <div class="info-block"><span class="info-label">LOCAL</span><span class="info-data">Belém, Pará, Brasil</span></div>
+            <div class="info-block"><span class="info-label">SEDE</span><span class="info-data">UFPA e Museu Goeldi</span></div>
+          </div>
         </div>
+        <div class="hero-image-container">
+          <img src="../images/logos/Imagemlogoish0pn.png" alt="Arte oficial CHAGS 14 – Still We Rise" class="hero-img-placeholder">
+          <span class="hero-image-caption"></span>
+        </div>
+      </section>
+    </div>
 
         <!-- Bloco de Acesso Institucional ISHGR -->
-        <section class="container" style="padding: 40px 0 20px;">
-            <div style="background-color: var(--bg-section); border: 1px solid var(--border-color); border-radius: 4px; padding: 30px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+        <section class="container ishgr-portal-section">
+            <div class="ishgr-portal-banner">
                 <div>
-                    <span class="badge-text" style="margin-bottom: 5px;">SOCIEDADE INTERNACIONAL</span>
-                    <h3 style="font-size: 1.3rem; color: var(--text-dark);">Conheça o portal oficial da ISHGR</h3>
-                    <p style="font-size: 0.95rem; color: var(--text-body);">Acesse publicações, diretoria e histórico completo da sociedade.</p>
+                    <span class="badge-text">SOCIEDADE INTERNACIONAL</span>
+                    <h3>Conheça o portal oficial da ISHGR</h3>
+                    <p>Acesse publicações, diretoria e histórico completo da sociedade.</p>
                 </div>
-                <a href="https://ishgr.org" target="_blank" rel="noopener noreferrer" class="btn-outline" style="border-color: var(--text-dark); color: var(--text-dark);">
-                    Acessar isgr.org 
+                <a href="https://ishgr.org" target="_blank" rel="noopener noreferrer" class="btn-outline">
+                    Acessar ishgr.org 
                 </a>
             </div>
         </section>
 
         <!-- Seção Sobre / Stats (Fundo Branco Limpo) -->
 
-        <section class="organizacao-section container card hidden">
+        <section class="organizacao-section container hidden">
             <div class="org-top">
                 <div class="org-titulo-area h2">
                     <span class="org-desc-area">About the Event</span>
@@ -132,18 +106,15 @@
             </div>
 
             <div class="org-grid">
-                <div class="org-card">
-                    <div class="icon-placeholder"></div>
+                <div class="org-item">
                     <h4>Global Research</h4>
                     <p>Cutting-edge presentations and worldwide comparative studies.</p>
                 </div>
-                <div class="org-card">
-                    <div class="icon-placeholder"></div>
+                <div class="org-item">
                     <h4>Inclusion</h4>
                     <p>Social technologies and methodologies connecting diverse knowledges.</p>
                 </div>
-                <div class="org-card">
-                        <div class="icon-placeholder"></div>
+                <div class="org-item">
                     <h4>ISHGR Connection</h4>
                     <p>Building ongoing networks among global researchers.</p>
                 </div>
@@ -152,7 +123,7 @@
         <!-- Seção de Notícias e Projetos (Carrossel) -->
         <section class="noticias-carousel-section">
             <div class="container">
-                <div class="secao-header" style="margin-bottom: 40px; text-align: center;">
+                <div class="secao-header secao-header-editorial">
                     <span class="badge-text">ATUALIZAÇÕES DO EVENTO</span>
                     <h2>Mural de Notícias e Projetos.</h2>
                 </div>
@@ -207,38 +178,38 @@
                 </div>
 
                 <div class="org-grid">
-                    <div class="org-card">
-                        <div class="org-card-header">
+                    <div class="org-item">
+                        <div class="org-item-header">
                             <span class="org-sigla">UFPA</span>
                         </div>
-                        <div class="org-card-body">
+                        <div class="org-item-body">
                             <img src="../images/logos/logoufpa.png" alt="Logo UFPA" class="org-logo">
                         </div>
-                        <div class="org-card-footer">
+                        <div class="org-item-footer">
                             <p>Universidade Federal do Pará</p>
                         </div>
                     </div>
 
-                    <div class="org-card">
-                        <div class="org-card-header">
+                    <div class="org-item">
+                        <div class="org-item-header">
                             <span class="org-sigla">MPEG</span>
                         </div>
-                        <div class="org-card-body">
+                        <div class="org-item-body">
                             <img src="../images/logos/logo-museu.png" alt="Logo Museu Goeldi" class="org-logo">
                         </div>
-                        <div class="org-card-footer">
+                        <div class="org-item-footer">
                             <p>Museu Paraense Emílio Goeldi</p>
                         </div>
                     </div>
 
-                    <div class="org-card">
-                        <div class="org-card-header">
+                    <div class="org-item">
+                        <div class="org-item-header">
                             <span class="org-sigla">University of Nevada</span>
                         </div>
-                        <div class="org-card-body">
+                        <div class="org-item-body">
                             <img src="../images/logos/logo-nevada.jpg" alt="Logo University of Nevada" class="org-logo">
                         </div>
-                        <div class="org-card-footer">
+                        <div class="org-item-footer">
                             <p>University of Nevada</p>
                         </div>
                     </div>
@@ -268,13 +239,14 @@
                     <li><a href="atracoes.html">Atrações</a></li>
                     <li><a href="inscricoes.html">Inscrições</a></li>
                     <li><a href="evento.html">O Evento</a></li>
+                    <li><a href="comissao.html">Comissão Organizadora</a></li>
                     <li><a href="contato.html">Contato</a></li>
                 </ul>
             </div>
 
             <div class="footer-col-redes">
                 <h4 class="footer-title">INFORMAÇÕES</h4>
-                <ul class="footer-links-grid" style="grid-template-columns: 1fr;">
+                <ul class="footer-links-grid footer-col-unica">
                     <li><a href="cadastro.html">Área do Participante</a></li>
                     <li><a href="https://ishgr.org" target="_blank">Site da ISHGR</a></li>
                 </ul>
@@ -293,6 +265,24 @@
         ↑
     </button>
     
-    <script src="../script.js?v=12"></script>
+    <div class="modal-overlay" id="modal-aviso" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" id="modal-aviso-fechar" aria-label="Fechar">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">Será anunciado assim que a decisão sobre estas propostas for tomada.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-aviso-schedule" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" aria-label="Fechar">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">A programação da conferência será publicada aqui assim que as decisões sobre as propostas e artigos forem tomadas e os participantes estiverem inscritos na conferência.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../script.js?v=15"></script>
 </body>
 </html>
