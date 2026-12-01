@@ -46,6 +46,44 @@ A API privada em `/api/v1/participant/` oferece perfil próprio (consulta e atua
 
 O [contrato da área do participante](../docs/integracao-participante.md) explica os campos, retornos, erros de disponibilidade e os estados que o front precisa tratar. Não oferece checkout nem confirmação de pagamento e não exige novas migrações ou dependências.
 
+## Executar com Docker Compose
+
+Use Docker Engine com BuildKit e Docker Compose **v2.23.1 ou posterior**, com a porta 8001 livre. Execute os comandos na raiz do repositório. Python e PostgreSQL são instalados nas imagens. O primeiro build precisa de acesso ao registro de imagens e aos repositórios de pacotes.
+
+**Configuração inicial.** Copie `backend/.env.example` para um novo arquivo `.env` na raiz. Preencha `CHAGS_DB_PASSWORD` e `POSTGRES_PASSWORD` com duas senhas locais aleatórias e distintas, por exemplo 32 bytes hexadecimais cada, geradas em um gerenciador de senhas. Restrinja o acesso ao arquivo (`chmod 600 .env` no Linux/macOS). O Git e o contexto de build ignoram esse arquivo. O Compose usa os valores para preencher o ambiente de cada serviço. Variáveis já exportadas no terminal têm precedência. Use um terminal sem credenciais de produção.
+
+`POSTGRES_PASSWORD` inicializa a conta administrativa local do PostgreSQL. Web, worker e migração recebem apenas a senha da role `CHAGS_DB_USER`, proprietária do banco local, sem superusuário. Ela tem `CREATEDB` para os bancos descartáveis da suíte. A inicialização das roles só ocorre com um volume de banco novo. Para rotacionar uma senha em um banco existente, atualize a role no PostgreSQL e o segredo local de forma coordenada.
+
+```bash
+docker compose config --quiet
+docker compose up --build -d
+docker compose ps -a
+docker compose logs --tail=50 migrate web worker
+```
+
+Abra **http://127.0.0.1:8001/**. `/health/live/` e `/health/ready/` devem retornar HTTP 200 com `{"status":"ok"}`. O PostgreSQL atende em `db:5432` na rede interna. Depois que o banco fica saudável, `migrate` aplica o schema e encerra com código zero. Em seguida sobem Gunicorn e o worker. O Compose usa os settings de desenvolvimento, inclusive e-mail em arquivo. A imagem contém o código, os HTML dos quatro idiomas e os recursos públicos. Mudanças no código entram em vigor após novo build.
+
+**Administração e testes.** Os exemplos usam a imagem e as variáveis do serviço web. Para acompanhar entregas em tempo real, use `docker compose logs -f worker`.
+
+```bash
+docker compose exec web python backend/manage.py check
+docker compose exec web python backend/manage.py migrate --check
+docker compose exec web python backend/manage.py createsuperuser
+docker compose exec web python backend/manage.py test accounts registrations operations certificates config.tests --noinput
+```
+
+O volume `private-data` guarda as chaves locais de Django e MFA, os e-mails e eventuais mídias privadas. O processo de migração prepara as chaves antes dos demais serviços. Após cadastrar um participante fictício, liste as mensagens com `docker compose exec worker ls /app/backend/.local/emails`. Para ler uma mensagem em privado, copie o arquivo desejado para uma pasta pessoal protegida usando `docker compose cp worker:/app/backend/.local/emails/NOME_DO_ARQUIVO DESTINO_PRIVADO`. A mensagem contém um código de acesso. O worker local não usa SMTP externo.
+
+**Parar e atualizar.** `docker compose stop` interrompe os serviços. `docker compose down` também remove os contêineres e a rede, mantendo os volumes nomeados. Na mesma pasta e com o mesmo nome de projeto Compose, execute `docker compose up --build -d` para reconstruir e reutilizar os dados. A opção `down -v` exclui os volumes, inclusive banco e chaves. A persistência do volume não substitui o backup.
+
+### Uso da imagem pelo CTIC
+
+O processo padrão é Gunicorn em `0.0.0.0:8001`, com UID/GID `10001:10001` e `DJANGO_SETTINGS_MODULE=config.settings.production`. O build usa o lockfile Linux com hashes e coleta os estáticos usando os settings de base, sem acessar um banco. Se um proxy institucional interceptar o TLS do índice Python, BuildKit aceita opcionalmente o segredo `pip_ca_bundle` com um bundle PEM de CAs confiáveis para a etapa de instalação. O bundle montado não é incorporado à imagem.
+
+WhiteNoise atende somente os arquivos coletados em `/app/staticfiles`, separados de `/app/backend/.local/`. CSS, JS, imagens e admin mantêm as URLs atuais. Se o CTIC disponibilizar um serviço de estáticos, publique nesse serviço o conteúdo coletado da mesma imagem sob `/static/`. Mantenha a mídia privada em armazenamento distinto. Um volume montado sobre `/app` ocultaria conteúdo da imagem.
+
+No cluster, fornecer por ambiente os parâmetros da seção **Preparação de produção**, inclusive o DNS do PostgreSQL externo, a CA, as chaves compartilhadas e o SMTP. O serviço web usa o comando padrão. Para um Job único de migração, sobrescreva o comando com `python backend/manage.py migrate --noinput`; para o worker, use `python backend/manage.py send_account_emails --watch`. Execute-os a partir de `/app`. O Compose local não define o Ingress, os Secrets, as permissões do banco institucional ou o armazenamento do cluster. O DBA deve disponibilizar a extensão `btree_gist` e as permissões de migração. Valide que as probes alcançam diretamente o JSON esperado com host e esquema aceitos pelo proxy HTTPS.
+
 ## Desenvolvimento no Windows
 
 Siga o [passo a passo para PowerShell](../docs/desenvolvimento-windows.md), com PostgreSQL local e o arquivo `requirements-windows.txt`.
@@ -236,7 +274,7 @@ Com configuração e infraestrutura reais fornecidas pelo CTIC, os comandos prev
 .venv/bin/python backend/manage.py send_account_emails --watch --settings=config.settings.production
 ```
 
-Esses comandos de deploy dependem de HTTPS, configuração de proxy e banco do CTIC; não representam publicação realizada. Não usar `runserver` em produção. O servidor web serve apenas os arquivos coletados em `STATIC_ROOT`; `MEDIA_ROOT` continuará privado.
+Esses comandos de deploy dependem de HTTPS, configuração de proxy e banco do CTIC; não representam publicação realizada. Não usar `runserver` em produção. WhiteNoise serve os arquivos coletados em `STATIC_ROOT`. `MEDIA_ROOT` é privado.
 
 ## Ensaio HTTP de carga e recuperação
 
