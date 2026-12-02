@@ -16,10 +16,10 @@ COPY backend/requirements.txt /app/backend/requirements.txt
 RUN --mount=type=secret,id=pip_ca_bundle,target=/etc/ssl/certs/ca-certificates.crt \
     PIP_CERT=/etc/ssl/certs/ca-certificates.crt python -m pip install --no-cache-dir --require-hashes -r backend/requirements.txt
 
-# .dockerignore admits only the backend and the public portal tree.
+# O .dockerignore inclui apenas o backend e os arquivos públicos do portal.
 COPY . .
 
-# The base settings collect only public assets, without starting a DB or creating local keys.
+# Com as configurações de base, o collectstatic coleta apenas arquivos públicos, sem iniciar um banco de dados nem criar chaves locais.
 RUN chmod -R a+rX /app \
     && python backend/manage.py collectstatic --noinput --settings=config.settings.base \
     && install -d -m 0700 -o chags -g chags /app/backend/.local
