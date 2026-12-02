@@ -29,6 +29,7 @@
 **/.cache
 **/.env
 **/.env.*
+**/*.env
 **/.local
 **/.chags-environment
 **/backups
@@ -46,5 +47,8 @@
 **/*.pem
 **/*.key
 **/*.p12
+**/*.pfx
+**/*.crt
+**/*.cer
 **/.DS_Store
 docs

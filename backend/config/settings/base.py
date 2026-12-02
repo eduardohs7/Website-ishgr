@@ -1,6 +1,8 @@
 import os
 from pathlib import Path
 
+from django.core.exceptions import ImproperlyConfigured
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
@@ -93,6 +95,8 @@ USE_TZ = True
 
 STATIC_URL = "/static/"
 STATIC_ROOT = Path(os.environ.get("CHAGS_STATIC_ROOT", BASE_DIR / ".local" / "static"))
+if not STATIC_ROOT.is_absolute():
+    raise ImproperlyConfigured("CHAGS_STATIC_ROOT deve ser um caminho absoluto para os estáticos coletados.")
 # Gunicorn serves the collected release, including in the local Compose environment.
 WHITENOISE_USE_FINDERS = False
 WHITENOISE_AUTOREFRESH = False
