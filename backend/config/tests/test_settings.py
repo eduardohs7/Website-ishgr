@@ -14,6 +14,30 @@ from config.settings.environment import database_settings, development_secret_ke
 
 
 class EnvironmentTests(SimpleTestCase):
+    def test_static_root_requires_an_absolute_path_when_configured(self):
+        backend = Path(__file__).resolve().parents[2]
+        default = backend / ".local" / "static"
+        absolute = backend.parent / "staticfiles"
+        for value, expected in (
+            (None, default), (str(absolute), absolute),
+            ("", None), ("   ", None), (".", None), ("relative/static", None),
+        ):
+            with self.subTest(value=value):
+                env = os.environ.copy()
+                env.pop("CHAGS_STATIC_ROOT", None)
+                if value is not None:
+                    env["CHAGS_STATIC_ROOT"] = value
+                result = subprocess.run(
+                    [sys.executable, "-c", "from config.settings.base import STATIC_ROOT; print(STATIC_ROOT)"],
+                    cwd=backend, env=env, capture_output=True, text=True, timeout=10,
+                )
+                if expected is None:
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("ImproperlyConfigured: CHAGS_STATIC_ROOT", result.stderr)
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(result.stdout.strip(), str(expected))
+
     def test_development_key_is_private_random_and_persistent(self):
         with tempfile.TemporaryDirectory() as directory:
             with patch.dict(os.environ, {"CHAGS_SECRET_KEY": ""}):
