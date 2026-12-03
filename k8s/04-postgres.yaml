@@ -1,0 +1,139 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chags14-postgres
+  namespace: chags14
+  labels:
+    app: chags14-postgres
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: chags14-postgres
+  template:
+    metadata:
+      labels:
+        app: chags14-postgres
+    spec:
+      initContainers:
+        - name: prepare-tls
+          image: postgres:17.11@sha256:2d2b8998d31037bf721cfdf764d76ba74171b4fab3431b7f72c27c56ddbdf9e3
+          command:
+            - /bin/sh
+            - -c
+            - |
+              set -e
+              cp /tls-secret/ca.crt /var/lib/postgresql/tls/ca.crt
+              cp /tls-secret/tls.crt /var/lib/postgresql/tls/tls.crt
+              cp /tls-secret/tls.key /var/lib/postgresql/tls/tls.key
+              chown -R 999:999 /var/lib/postgresql/tls
+              chmod 0644 /var/lib/postgresql/tls/ca.crt /var/lib/postgresql/tls/tls.crt
+              chmod 0600 /var/lib/postgresql/tls/tls.key
+          volumeMounts:
+            - name: tls-secret
+              mountPath: /tls-secret
+              readOnly: true
+            - name: tls-certs
+              mountPath: /var/lib/postgresql/tls
+      containers:
+        - name: postgres
+          image: postgres:17.11@sha256:2d2b8998d31037bf721cfdf764d76ba74171b4fab3431b7f72c27c56ddbdf9e3
+          args:
+            - -c
+            - ssl=on
+            - -c
+            - ssl_cert_file=/var/lib/postgresql/tls/tls.crt
+            - -c
+            - ssl_key_file=/var/lib/postgresql/tls/tls.key
+            - -c
+            - ssl_ca_file=/var/lib/postgresql/tls/ca.crt
+          ports:
+            - name: postgres
+              containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: chags14-config
+                  key: CHAGS_DB_NAME
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+            - name: CHAGS_DB_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: chags14-config
+                  key: CHAGS_DB_USER
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: chags14-secrets
+                  key: POSTGRES_PASSWORD
+            - name: CHAGS_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: chags14-secrets
+                  key: CHAGS_DB_PASSWORD
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+          livenessProbe:
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - pg_isready -h 127.0.0.1 -U postgres -d "${POSTGRES_DB}"
+            initialDelaySeconds: 20
+            periodSeconds: 15
+            timeoutSeconds: 5
+          readinessProbe:
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - pg_isready -h 127.0.0.1 -U postgres -d "${POSTGRES_DB}"
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 5
+          volumeMounts:
+            - name: postgres-data
+              mountPath: /var/lib/postgresql/data
+            - name: postgres-init
+              mountPath: /docker-entrypoint-initdb.d
+              readOnly: true
+            - name: tls-certs
+              mountPath: /var/lib/postgresql/tls
+              readOnly: true
+      volumes:
+        - name: postgres-data
+          persistentVolumeClaim:
+            claimName: chags14-postgres-pvc
+        - name: postgres-init
+          configMap:
+            name: chags14-postgres-init
+        - name: tls-secret
+          secret:
+            secretName: chags14-postgres-tls
+        - name: tls-certs
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chags14-postgres
+  namespace: chags14
+  labels:
+    app: chags14-postgres
+spec:
+  type: ClusterIP
+  selector:
+    app: chags14-postgres
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: 5432

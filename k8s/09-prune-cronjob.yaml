@@ -1,0 +1,83 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: chags14-prune-auth
+  namespace: chags14
+  labels:
+    app: chags14-prune-auth
+spec:
+  schedule: "0 4 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      activeDeadlineSeconds: 600
+      backoffLimit: 2
+      template:
+        metadata:
+          labels:
+            app: chags14-prune-auth
+        spec:
+          imagePullSecrets:
+            - name: harbor-chags14-secret
+          securityContext:
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
+          restartPolicy: OnFailure
+          containers:
+            - name: prune-auth
+              image: registry.cidc.ufpa.br/chags/chags14:8502f3fc
+              imagePullPolicy: IfNotPresent
+              command:
+                - python
+                - backend/manage.py
+                - prune_auth_state
+              envFrom:
+                - configMapRef:
+                    name: chags14-config
+              env:
+                - name: CHAGS_DB_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: chags14-secrets
+                      key: CHAGS_DB_PASSWORD
+                - name: CHAGS_SECRET_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: chags14-secrets
+                      key: CHAGS_SECRET_KEY
+                - name: CHAGS_MFA_ENCRYPTION_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: chags14-secrets
+                      key: CHAGS_MFA_ENCRYPTION_KEY
+                - name: CHAGS_EMAIL_USER
+                  valueFrom:
+                    secretKeyRef:
+                      name: chags14-secrets
+                      key: CHAGS_EMAIL_USER
+                - name: CHAGS_EMAIL_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: chags14-secrets
+                      key: CHAGS_EMAIL_PASSWORD
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 128Mi
+                limits:
+                  cpu: 250m
+                  memory: 256Mi
+              volumeMounts:
+                - name: postgres-ca
+                  mountPath: /etc/chags-tls
+                  readOnly: true
+          volumes:
+            - name: postgres-ca
+              secret:
+                secretName: chags14-postgres-tls
+                items:
+                  - key: ca.crt
+                    path: ca.crt

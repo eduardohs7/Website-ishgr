@@ -1,0 +1,185 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chags14-web
+  namespace: chags14
+  labels:
+    app: chags14-web
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: chags14-web
+  template:
+    metadata:
+      labels:
+        app: chags14-web
+    spec:
+      imagePullSecrets:
+        - name: harbor-chags14-secret
+      securityContext:
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      initContainers:
+        - name: migrate
+          image: registry.cidc.ufpa.br/chags/chags14:8502f3fc
+          imagePullPolicy: Always
+          command:
+            - /bin/sh
+            - -c
+            - |
+              set -e
+              echo "Aguardando PostgreSQL em ${CHAGS_DB_HOST}:${CHAGS_DB_PORT}..."
+              until pg_isready -h "${CHAGS_DB_HOST}" -p "${CHAGS_DB_PORT}" -U "${CHAGS_DB_USER}" -d "${CHAGS_DB_NAME}"; do
+                sleep 2
+              done
+              echo "Executando migrações Django..."
+              python backend/manage.py migrate --noinput
+          envFrom:
+            - configMapRef:
+                name: chags14-config
+          env:
+            - name: CHAGS_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: chags14-secrets
+                  key: CHAGS_DB_PASSWORD
+            - name: CHAGS_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: chags14-secrets
+                  key: CHAGS_SECRET_KEY
+            - name: CHAGS_MFA_ENCRYPTION_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: chags14-secrets
+                  key: CHAGS_MFA_ENCRYPTION_KEY
+            - name: CHAGS_EMAIL_USER
+              valueFrom:
+                secretKeyRef:
+                  name: chags14-secrets
+                  key: CHAGS_EMAIL_USER
+            - name: CHAGS_EMAIL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: chags14-secrets
+                  key: CHAGS_EMAIL_PASSWORD
+          volumeMounts:
+            - name: private-data
+              mountPath: /app/backend/.local
+            - name: postgres-ca
+              mountPath: /etc/chags-tls
+              readOnly: true
+      containers:
+        - name: web
+          image: registry.cidc.ufpa.br/chags/chags14:8502f3fc
+          imagePullPolicy: Always
+          command:
+            - gunicorn
+            - --chdir
+            - backend
+            - --bind
+            - 0.0.0.0:8001
+            - --workers
+            - "3"
+            - --timeout
+            - "60"
+            - config.wsgi:application
+          ports:
+            - name: http
+              containerPort: 8001
+          envFrom:
+            - configMapRef:
+                name: chags14-config
+          env:
+            - name: CHAGS_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: chags14-secrets
+                  key: CHAGS_DB_PASSWORD
+            - name: CHAGS_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: chags14-secrets
+                  key: CHAGS_SECRET_KEY
+            - name: CHAGS_MFA_ENCRYPTION_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: chags14-secrets
+                  key: CHAGS_MFA_ENCRYPTION_KEY
+            - name: CHAGS_EMAIL_USER
+              valueFrom:
+                secretKeyRef:
+                  name: chags14-secrets
+                  key: CHAGS_EMAIL_USER
+            - name: CHAGS_EMAIL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: chags14-secrets
+                  key: CHAGS_EMAIL_PASSWORD
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+          livenessProbe:
+            httpGet:
+              path: /health/live/
+              port: http
+              httpHeaders:
+                - name: Host
+                  value: chags14.ufpa.br
+                - name: X-Forwarded-Proto
+                  value: https
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /health/ready/
+              port: http
+              httpHeaders:
+                - name: Host
+                  value: chags14.ufpa.br
+                - name: X-Forwarded-Proto
+                  value: https
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+          volumeMounts:
+            - name: private-data
+              mountPath: /app/backend/.local
+            - name: postgres-ca
+              mountPath: /etc/chags-tls
+              readOnly: true
+      volumes:
+        - name: private-data
+          persistentVolumeClaim:
+            claimName: chags14-private-data-pvc
+        - name: postgres-ca
+          secret:
+            secretName: chags14-postgres-tls
+            items:
+              - key: ca.crt
+                path: ca.crt
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chags14-web
+  namespace: chags14
+  labels:
+    app: chags14-web
+spec:
+  type: ClusterIP
+  selector:
+    app: chags14-web
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

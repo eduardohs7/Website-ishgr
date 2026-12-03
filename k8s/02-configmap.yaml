@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: chags14-config
+  namespace: chags14
+data:
+  DJANGO_SETTINGS_MODULE: "config.settings.production"
+  CHAGS_ALLOWED_HOSTS: "chags14.ufpa.br"
+  CHAGS_PUBLIC_URL: "https://chags14.ufpa.br"
+  CHAGS_CSRF_TRUSTED_ORIGINS: "https://chags14.ufpa.br"
+  CHAGS_TRUST_HTTPS_PROXY: "true"
+  CHAGS_TRUSTED_PROXY_NETWORKS: "10.1.0.0/16"
+  CHAGS_DB_HOST: "chags14-postgres"
+  CHAGS_DB_PORT: "5432"
+  CHAGS_DB_NAME: "chags14"
+  CHAGS_DB_USER: "chags_app"
+  CHAGS_DB_SSLMODE: "verify-full"
+  CHAGS_DB_SSLROOTCERT: "/etc/chags-tls/ca.crt"
+  CHAGS_EMAIL_HOST: "cupijo.ufpa.br"
+  CHAGS_EMAIL_PORT: "587"
+  CHAGS_EMAIL_USE_SSL: "false"
+  CHAGS_DEFAULT_FROM_EMAIL: "CHAGS 14 <noreply_chags@ufpa.br>"
+  CHAGS_REQUIRE_STAFF_MFA: "true"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: chags14-postgres-init
+  namespace: chags14
+data:
+  10-chags.sql: |
+    \getenv db POSTGRES_DB
+    \getenv app_user CHAGS_DB_USER
+    \getenv app_password CHAGS_DB_PASSWORD
+    CREATE EXTENSION IF NOT EXISTS btree_gist;
+    CREATE ROLE :"app_user" LOGIN NOSUPERUSER NOCREATEROLE NOCREATEDB PASSWORD :'app_password';
+    ALTER DATABASE :"db" OWNER TO :"app_user";
+    GRANT ALL ON SCHEMA public TO :"app_user";
