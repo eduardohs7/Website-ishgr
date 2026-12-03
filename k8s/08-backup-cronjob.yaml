@@ -1,0 +1,140 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: chags14-backup
+  namespace: chags14
+  labels:
+    app: chags14-backup
+spec:
+  schedule: "15 3 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      activeDeadlineSeconds: 1800
+      backoffLimit: 2
+      template:
+        metadata:
+          labels:
+            app: chags14-backup
+        spec:
+          imagePullSecrets:
+            - name: harbor-chags14-secret
+          securityContext:
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
+          restartPolicy: OnFailure
+          affinity:
+            podAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - labelSelector:
+                    matchExpressions:
+                      - key: app
+                        operator: In
+                        values:
+                          - chags14-web
+                  topologyKey: kubernetes.io/hostname
+          containers:
+            - name: backup-runner
+              image: registry.cidc.ufpa.br/chags/chags14:8502f3fc
+              imagePullPolicy: IfNotPresent
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  set -e
+                  BACKUP_DIR="/backups"
+                  DB_DIR="${BACKUP_DIR}/db"
+                  MEDIA_DIR="${BACKUP_DIR}/media"
+                  DATE=$(date +"%Y%m%d_%H%M%S")
+                  MEDIA_FILE="${MEDIA_DIR}/chags14_media_${DATE}.tar.gz"
+
+                  mkdir -p "${DB_DIR}" "${MEDIA_DIR}"
+
+                  echo "=========================================================="
+                  echo "==> [CHAGS14] Iniciando rotina diária de backup em ${DATE}"
+                  echo "=========================================================="
+
+                  echo "==> [1/3] Gerando backup consistente do PostgreSQL (backup_database)..."
+                  python backend/manage.py backup_database --output-dir "${DB_DIR}"
+
+                  echo "==> [2/3] Compactando arquivos privados/uploads (/source-private-data)..."
+                  if [ -d /source-private-data/private-media ] && [ "$(ls -A /source-private-data/private-media 2>/dev/null)" ]; then
+                    tar --exclude="lost+found" -czf "${MEDIA_FILE}" -C /source-private-data/private-media .
+                    chmod 0600 "${MEDIA_FILE}"
+                    echo "Backup de mídia concluído: $(ls -lh "${MEDIA_FILE}")"
+                  else
+                    echo "Nenhum arquivo em /source-private-data/private-media; etapa de mídia ignorada."
+                  fi
+
+                  echo "==> [3/3] Aplicando política de retenção (> 30 dias)..."
+                  find "${DB_DIR}" -mindepth 1 -maxdepth 1 -type d -mtime +30 -exec rm -rf {} +
+                  find "${MEDIA_DIR}" -name "chags14_media_*.tar.gz" -type f -mtime +30 -exec rm -f {} +
+
+                  echo "=========================================================="
+                  echo "==> Backups armazenados no volume Longhorn:"
+                  ls -lh "${DB_DIR}"
+                  ls -lh "${MEDIA_DIR}"
+                  echo "=========================================================="
+                  echo "Rotina de backup CHAGS14 finalizada com sucesso!"
+              envFrom:
+                - configMapRef:
+                    name: chags14-config
+              env:
+                - name: CHAGS_DB_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: chags14-secrets
+                      key: CHAGS_DB_PASSWORD
+                - name: CHAGS_SECRET_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: chags14-secrets
+                      key: CHAGS_SECRET_KEY
+                - name: CHAGS_MFA_ENCRYPTION_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: chags14-secrets
+                      key: CHAGS_MFA_ENCRYPTION_KEY
+                - name: CHAGS_EMAIL_USER
+                  valueFrom:
+                    secretKeyRef:
+                      name: chags14-secrets
+                      key: CHAGS_EMAIL_USER
+                - name: CHAGS_EMAIL_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: chags14-secrets
+                      key: CHAGS_EMAIL_PASSWORD
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 128Mi
+                limits:
+                  cpu: 500m
+                  memory: 512Mi
+              volumeMounts:
+                - name: private-data
+                  mountPath: /source-private-data
+                  readOnly: true
+                - name: backup-storage
+                  mountPath: /backups
+                - name: postgres-ca
+                  mountPath: /etc/chags-tls
+                  readOnly: true
+          volumes:
+            - name: private-data
+              persistentVolumeClaim:
+                claimName: chags14-private-data-pvc
+                readOnly: true
+            - name: backup-storage
+              persistentVolumeClaim:
+                claimName: chags14-backup-pvc
+            - name: postgres-ca
+              secret:
+                secretName: chags14-postgres-tls
+                items:
+                  - key: ca.crt
+                    path: ca.crt
