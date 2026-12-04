@@ -16,5 +16,5 @@ resources:
 # automaticamente a cada nova build publicada no GHCR.
 images:
   - name: registry.cidc.ufpa.br/chags/chags14
-    newName: registry.cidc.ufpa.br/chags/chags14
-    newTag: "8502f3fc"
+    newName: ghcr.io/eduardohs7/website-ishgr
+    newTag: "06828f5e"
