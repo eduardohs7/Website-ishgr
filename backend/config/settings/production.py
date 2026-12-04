@@ -43,8 +43,9 @@ if (
 ):
     raise ImproperlyConfigured("CHAGS_PUBLIC_URL deve ser uma origem HTTPS em CHAGS_ALLOWED_HOSTS.")
 
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_BACKEND = "config.mail.ConfiguredSMTPEmailBackend"
 EMAIL_HOST = required("CHAGS_EMAIL_HOST")
+EMAIL_HELO_HOST = os.environ.get("CHAGS_EMAIL_HELO_HOST", "").strip()
 DEFAULT_FROM_EMAIL = required("CHAGS_DEFAULT_FROM_EMAIL")
 EMAIL_USE_SSL = os.environ.get("CHAGS_EMAIL_USE_SSL", "false") == "true"
 EMAIL_USE_TLS = not EMAIL_USE_SSL

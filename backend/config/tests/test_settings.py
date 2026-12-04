@@ -5,11 +5,12 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from django.core.exceptions import ImproperlyConfigured
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, override_settings
 
+from config.mail import ConfiguredSMTPEmailBackend
 from config.settings.environment import database_settings, development_secret_key
 
 
@@ -109,3 +110,22 @@ class EnvironmentTests(SimpleTestCase):
                     timeout=10,
                 )
                 self.assertEqual(result.returncode == 0, expected)
+
+    @override_settings(EMAIL_HELO_HOST="relay.example.org")
+    def test_smtp_backend_uses_configured_helo_host(self):
+        fake_conn = MagicMock()
+        backend = ConfiguredSMTPEmailBackend(
+            host="smtp.example.org",
+            port=587,
+            username="user@example.org",
+            password="synthetic-not-a-real-secret",
+            use_tls=True,
+            timeout=10,
+        )
+        with patch.object(backend, "connection_class", return_value=fake_conn) as mock_cls:
+            self.assertTrue(backend.open())
+        mock_cls.assert_called_once_with(
+            "smtp.example.org", 587, local_hostname="relay.example.org", timeout=10
+        )
+        fake_conn.starttls.assert_called_once()
+        fake_conn.login.assert_called_once_with("user@example.org", "synthetic-not-a-real-secret")

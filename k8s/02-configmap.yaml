@@ -17,6 +17,7 @@ data:
   CHAGS_DB_SSLMODE: "verify-full"
   CHAGS_DB_SSLROOTCERT: "/etc/chags-tls/ca.crt"
   CHAGS_EMAIL_HOST: "cupijo.ufpa.br"
+  CHAGS_EMAIL_HELO_HOST: "brasil.gov.br"
   CHAGS_EMAIL_PORT: "587"
   CHAGS_EMAIL_USE_SSL: "false"
   CHAGS_DEFAULT_FROM_EMAIL: "CHAGS 14 <noreply_chags@ufpa.br>"
