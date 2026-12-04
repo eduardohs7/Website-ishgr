@@ -1,0 +1,22 @@
+# Aplicar manualmente no cluster (namespace argocd) após o merge da pasta k8s/ na main:
+#   microk8s kubectl apply -f k8s/argocd-application.example.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: chags14
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/eduardohs7/Website-ishgr.git
+    targetRevision: main
+    path: k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: chags14
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=false
