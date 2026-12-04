@@ -1,0 +1,97 @@
+name: Build and Release (GHCR + K8s)
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "k8s/**"
+      - "docs/**"
+      - "**/*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: write
+
+concurrency:
+  group: build-and-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-release:
+    name: Build imagem linux/amd64 e atualizar tag K8s
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Obter o código
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Definir nome e tag da imagem
+        id: meta
+        run: |
+          IMAGE_NAME="ghcr.io/$(echo "${GITHUB_REPOSITORY}" | tr '[:upper:]' '[:lower:]')"
+          SHORT_SHA="${GITHUB_SHA::8}"
+          echo "image=${IMAGE_NAME}" >> "${GITHUB_OUTPUT}"
+          echo "tag=${SHORT_SHA}" >> "${GITHUB_OUTPUT}"
+          echo "Imagem alvo: ${IMAGE_NAME}:${SHORT_SHA}"
+
+      - name: Configurar Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Autenticar no GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Construir e publicar imagem no GHCR
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.tag }}
+            ${{ steps.meta.outputs.image }}:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Atualizar tag em k8s/kustomization.yaml
+        env:
+          NEW_IMAGE: ${{ steps.meta.outputs.image }}
+          NEW_TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+
+          path = Path("k8s/kustomization.yaml")
+          content = path.read_text(encoding="utf-8")
+          new_image = os.environ["NEW_IMAGE"]
+          new_tag = os.environ["NEW_TAG"]
+
+          content, n1 = re.subn(r'(?m)^(\s*newName:\s*).*$', rf'\g<1>{new_image}', content)
+          content, n2 = re.subn(r'(?m)^(\s*newTag:\s*).*$', rf'\g<1>"{new_tag}"', content)
+          if n1 != 1 or n2 != 1:
+              raise SystemExit(f"Falha ao atualizar k8s/kustomization.yaml (n1={n1}, n2={n2})")
+          path.write_text(content, encoding="utf-8")
+          PY
+          git diff k8s/kustomization.yaml
+
+      - name: Publicar atualização de tag no repositório
+        run: |
+          if git diff --quiet k8s/kustomization.yaml; then
+            echo "Nenhuma alteração em k8s/kustomization.yaml."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add k8s/kustomization.yaml
+          git commit -m "chore(k8s): atualiza imagem para ${{ steps.meta.outputs.tag }} [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
