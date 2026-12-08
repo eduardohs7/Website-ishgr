@@ -560,3 +560,43 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Escape' && modalSchedule.style.display === 'flex') fecharSchedule();
     });
 });
+
+
+/* ==========================================================================
+   MODAL DE AVISO - SUBMISSÃO DE PROPOSTAS (.btn-aviso-submissao)
+   ========================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+    const modalSubmissao = document.getElementById('modal-aviso-submissao');
+    const botoesSubmissao = document.querySelectorAll('.btn-aviso-submissao');
+
+    if (!modalSubmissao || botoesSubmissao.length === 0) return;
+
+    const btnFecharSubmissao = modalSubmissao.querySelector('.close-modal');
+
+    const abrirSubmissao = () => {
+        modalSubmissao.style.display = 'flex';
+        modalSubmissao.setAttribute('aria-hidden', 'false');
+    };
+
+    const fecharSubmissao = () => {
+        modalSubmissao.style.display = 'none';
+        modalSubmissao.setAttribute('aria-hidden', 'true');
+    };
+
+    botoesSubmissao.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            abrirSubmissao();
+        });
+    });
+
+    if (btnFecharSubmissao) btnFecharSubmissao.addEventListener('click', fecharSubmissao);
+
+    modalSubmissao.addEventListener('click', (e) => {
+        if (e.target === modalSubmissao) fecharSubmissao();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalSubmissao.style.display === 'flex') fecharSubmissao();
+    });
+});

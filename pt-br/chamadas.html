@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CHAGS 14 | Chamadas</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css?v=22"></head>
+    <link rel="stylesheet" href="../style.css?v=24"></head>
 
 </head>
 <body>
@@ -59,15 +59,11 @@
                 <span class="badge-text">CHAMADA 2027</span>
                 <h1 class="page-title">Chamada de Trabalhos.</h1>
                 <p>Em sua 14ª edição, que será realizada de <strong>12 a 16 de julho de 2027, em Belém-PA</strong>, o evento aceitará breves documentos sobre trabalhos em andamento ou possíveis pautas para composição de mesas, sessões e rodas de conversa.</p>
-                <a href="sistema-login.html" class="btn-large mt-20">Enviar Trabalho Aqui</a>
+                <a href="javascript:void(0)" class="btn-large mt-20 btn-aviso-submissao">Enviar Proposta</a>
             </div>
             <div class="datas-panel">
                 <div class="datas-header">DATAS IMPORTANTES</div>
-                <ul class="datas-list">
-                    <li><span class="data-numero">01</span><div class="data-info"><span class="data-titulo">Abertura de submissões</span><span class="data-valor">22/12/2026</span></div></li>
-<!--                <li><span class="data-numero">02</span><div class="data-info"><span class="data-titulo">Encerramento dos envios</span><span class="data-valor">30/04/2027</span></div></li>
-                    <li><span class="data-numero">03</span><div class="data-info"><span class="data-titulo">Resultado da avaliação</span><span class="data-valor">30/05/2027</span></div></li>--> 
-                </ul>
+                <p class="datas-aviso">A data de abertura das submissões será anunciada em breve.</p>
             </div>
         </section>
 
@@ -148,6 +144,15 @@
         </div>
     </div>
 
-    <script src="../script.js?v=15"></script>
+    <div class="modal-overlay" id="modal-aviso-submissao" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" aria-label="Fechar">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">O sistema de submissão de propostas ainda não está disponível. Assim que for lançado, você poderá enviar sua proposta por aqui. Fique atento às próximas atualizações!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../script.js?v=16"></script>
 </body>
 </html>
