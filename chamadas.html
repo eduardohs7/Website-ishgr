@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CHAGS 14 | Calls for Papers</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=22">
+    <link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
     <header>
@@ -57,15 +57,11 @@
                 <span class="badge-text">2027 CALL</span>
                 <h1 class="page-title">Call for Papers.</h1>
                 <p>In its 14th edition, which will be held from <strong>July 12 to 16, 2027, in Belém-PA, Brazil</strong>, the event will accept brief documents on works in progress or potential topics for roundtables, sessions, and conversation circles.</p>
-                <a href="sistema-login.html" class="btn-large mt-20">Submit Your Paper Here</a>
+                <a href="javascript:void(0)" class="btn-large mt-20 btn-aviso-submissao">Submit Your Proposal</a>
             </div>
             <div class="datas-panel">
                 <div class="datas-header">IMPORTANT DATES</div>
-                <ul class="datas-list">
-                    <li><span class="data-numero">01</span><div class="data-info"><span class="data-titulo">Submissions open</span><span class="data-valor">Dec 22, 2026</span></div></li>
-<!--                    <li><span class="data-numero">02</span><div class="data-info"><span class="data-titulo">Submissions close</span><span class="data-valor">Apr 30, 2027</span></div></li>
-                    <li><span class="data-numero">03</span><div class="data-info"><span class="data-titulo">Evaluation results</span><span class="data-valor">May 30, 2027</span></div></li>-->
-                </ul>
+                <p class="datas-aviso">Submission opening date to be announced soon.</p>
             </div>
         </section>
 
@@ -141,7 +137,16 @@
         </div>
     </div>
 
-    <script src="script.js?v=15"></script>
+    <div class="modal-overlay" id="modal-aviso-submissao" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-modal" type="button" aria-label="Close">&times;</button>
+            <div class="modal-right-custom">
+                <p class="modal-bio-custom">The proposal submission system is not available yet. It will be open for submissions as soon as it is launched. Please check back soon!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=16"></script>
     <button id="btn-voltar-topo" class="btn-voltar-topo" aria-label="Voltar ao topo"> 
         ↑
     </button>

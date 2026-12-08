@@ -943,6 +943,15 @@ a {
     margin-bottom: 28px;
 }
 
+.datas-aviso {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-body);
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    margin: 0;
+}
+
 .datas-list {
     list-style: none;
     margin-bottom: 32px;
@@ -3977,20 +3986,23 @@ textarea:focus {
 
 /* Modal de aviso genérico (reaproveita .modal-overlay e .modal-content) */
 #modal-aviso .modal-content,
-#modal-aviso-schedule .modal-content {
+#modal-aviso-schedule .modal-content,
+#modal-aviso-submissao .modal-content {
     position: relative;
     max-width: 520px !important;
     display: block !important;
 }
 
 #modal-aviso .modal-right-custom,
-#modal-aviso-schedule .modal-right-custom {
+#modal-aviso-schedule .modal-right-custom,
+#modal-aviso-submissao .modal-right-custom {
     width: 100%;
     padding: 56px 48px 44px;
 }
 
 #modal-aviso .modal-bio-custom,
-#modal-aviso-schedule .modal-bio-custom {
+#modal-aviso-schedule .modal-bio-custom,
+#modal-aviso-submissao .modal-bio-custom {
     font-size: 1.05rem;
     text-align: center;
 }
