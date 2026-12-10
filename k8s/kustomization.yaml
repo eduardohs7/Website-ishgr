@@ -17,4 +17,4 @@ resources:
 images:
   - name: registry.cidc.ufpa.br/chags/chags14
     newName: ghcr.io/eduardohs7/website-ishgr
-    newTag: "a830326f"
+    newTag: "d8935dcb"
