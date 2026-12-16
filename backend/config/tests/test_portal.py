@@ -16,7 +16,7 @@ class PortalIntegrationTests(TestCase):
 
     def test_contact_and_committee_pages_are_served_in_all_languages(self):
         for language in ("", "pt-br", "es", "fr"):
-            for page in ("contato", "comissao"):
+            for page in ("contato", "comissao", "propostas"):
                 url = f"/{language}/{page}.html" if language else f"/{page}.html"
                 filename = f"{language}/{page}.html" if language else f"{page}.html"
                 with self.subTest(url=url):
