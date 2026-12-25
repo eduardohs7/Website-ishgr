@@ -600,3 +600,58 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Escape' && modalSubmissao.style.display === 'flex') fecharSubmissao();
     });
 });
+
+
+/* ==========================================================================
+   GOOGLE ANALYTICS 4 (GA4) — RASTREAMENTO DE CLIQUES IMPORTANTES
+   ========================================================================== */
+document.addEventListener('click', (e) => {
+    if (typeof gtag !== 'function') return;
+
+    const target = e.target.closest('a, button');
+    if (!target) return;
+
+    const pageLanguage = document.documentElement.getAttribute('lang') || 'unknown';
+    const elementText = (target.innerText || target.textContent || target.getAttribute('aria-label') || '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    const rawHref = target.tagName === 'A' ? (target.getAttribute('href') || '') : '';
+    const resolvedHref = target.tagName === 'A' ? (target.href || rawHref) : '';
+
+    // 1. Cliques em links externos (target="_blank" ou domínio diferente do atual)
+    if (target.tagName === 'A' && rawHref && !rawHref.startsWith('#') && !rawHref.startsWith('javascript:')) {
+        let isExternal = target.getAttribute('target') === '_blank';
+        if (!isExternal && /^https?:\/\//i.test(resolvedHref)) {
+            try {
+                isExternal = new URL(resolvedHref).hostname !== window.location.hostname;
+            } catch (_) {
+                isExternal = false;
+            }
+        }
+
+        if (isExternal) {
+            gtag('event', 'clique_link_externo', {
+                link_url: resolvedHref,
+                link_text: elementText,
+                page_language: pageLanguage
+            });
+        }
+    }
+
+    // 2. Cliques nos botões principais de ação (.btn-accent, .btn-nav-login e links para o formulário de propostas)
+    const isProposalFormLink =
+        rawHref.includes('docs.google.com/forms') ||
+        rawHref.includes('propostas.html');
+    const isCta =
+        target.classList.contains('btn-accent') ||
+        target.classList.contains('btn-nav-login') ||
+        isProposalFormLink;
+
+    if (isCta) {
+        gtag('event', 'clique_cta', {
+            button_text: elementText,
+            destination_url: resolvedHref || rawHref || window.location.href,
+            page_language: pageLanguage
+        });
+    }
+});
